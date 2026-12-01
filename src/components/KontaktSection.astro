@@ -1,13 +1,34 @@
 ---
-
 ---
 
 <div id="kontakt-section">
     <h1>KONTAKTIEREN SIE MICH</h1>
+    <p>BLABLABLA</p>
+
+    <div class="flex-container">
+        <div class="card">Telefon</div>
+        <div class="card">E-Mail</div>
+        <div class="card">Büro</div>
+    </div>
 </div>
 
 <style>
     #kontakt-section {
         min-height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        gap: 5rem;
+    }
+
+    .flex-container {
+        display: flex;
+        gap: 12rem;
+    }
+
+    .card {
     }
 </style>
