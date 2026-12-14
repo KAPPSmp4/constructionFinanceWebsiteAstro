@@ -20,17 +20,15 @@ const reviews = shuffledReviews.slice(0, 10);
 ---
 
 <div id="review-section">
-    <h1>HIER SIND REVIEWS</h1>
+    <h2>HIER SIND REVIEWS</h2>
 
     <div class="scroller">
         <ul class="review-list scroller__inner">
-            {
-                reviews.map((review) => (
-                    <li>
-                        <ReviewCard review={review} />
-                    </li>
-                ))
-            }
+            {reviews.map((review) => (
+                <li>
+                    <ReviewCard review={review} />
+                </li>
+            ))}
         </ul>
     </div>
 </div>
@@ -38,18 +36,13 @@ const reviews = shuffledReviews.slice(0, 10);
 <style>
     #review-section {
         min-height: 100vh;
-        background-color: var(--blue);
+        background-color: var(--grey800);
         padding-bottom: 60px;
 
         display: flex;
         flex-direction: column;
         justify-items: center;
         align-items: center;
-    }
-
-    h1 {
-        color: var(--white);
-        margin: 20px;
     }
 
     .scroller {

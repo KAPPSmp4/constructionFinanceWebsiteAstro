@@ -6,9 +6,31 @@
     <p>BLABLABLA</p>
 
     <div class="flex-container">
-        <div class="card">Telefon</div>
-        <div class="card">E-Mail</div>
-        <div class="card">Büro</div>
+        <div class="card">
+            <img src="/public/icons/phone-call.svg" alt="phone" />
+            <h3>Telefon</h3>
+            <p>06806 2259</p>
+        </div>
+
+        <div class="card">
+            <img src="/public/icons/mobile-notch.svg" alt="phone" />
+            <h3>Handy</h3>
+            <p>017632892514</p>
+        </div>
+
+        <div class="card">
+            <img src="/public/icons/mail.svg" alt="phone" />
+            <h3>E-Mail</h3>
+            <p>Vincenzo.lombardo@wuestenrot.de</p>
+        </div>
+
+        <div class="card">
+            <img src="/public/icons/marker.svg" alt="phone" />
+            <h3>Büro</h3>
+            <p>
+                Saarbrücker Straße 184 A <br /> 66292 Riegelsberg
+            </p>
+        </div>
     </div>
 </div>
 
@@ -30,5 +52,19 @@
     }
 
     .card {
+        padding: 24px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2px;
+
+        border: 1px solid var(--grey100);
+        border-radius: 12px;
+    }
+
+    img {
+        width: 52px;
     }
 </style>

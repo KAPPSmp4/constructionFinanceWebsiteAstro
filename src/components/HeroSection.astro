@@ -1,21 +1,37 @@
 ---
-
 ---
 
 <div class="hero-section">
     <div class="heading">
-        <h1>Raus aus der Miete und rein ins Eigenheim !</h1>
-        <p>Baufinanzierung in Riegelsberg</p>
+        <h3>
+            <span class="eyebrow">Baufinanzierung in Riegelsberg</span>
+        </h3>
+        <h1>Raus aus der Miete und rein ins Eigenheim</h1>
+        <h4>
+            Ich bin Ihr persönlicher Ansprechpartner für Baufinanzierungen,
+            Immobilien und individuelle Finanzlösungen. Ob wenig Eigenkapital,
+            bestehende Kredite oder eine bereits abgelehnte Finanzierung,
+            gemeinsam finden wir Möglichkeiten, die zu Ihrer Lebenssituation
+            passen.
+        </h4>
         <div class="call-to-action">
-            <a href="#lead-section" class="button">TESSTT</a>
-            <a href="#kontakt-section" class="button"
-                >Kontaktieren Sie mich persönlich</a
-            >
+            <a href="#lead-section" class="button">
+                Kostenlose Beratung anfragen
+            </a>
+            <a href="#kontakt-section" class="button contact">
+                Kontaktieren Sie mich persönlich
+            </a>
         </div>
+
+        <ul>
+            <li>12+ Jahre Erfahrung</li>
+            <li>3x Platz 1 deutschlandweit</li>
+            <li>Persönliche Beratung in 3 Sprachen</li>
+        </ul>
     </div>
 
     <div class="hero-image">
-        <img src="public/icons/hero.jpeg" alt="" class="foreground-image" />
+        <img src="/public/icons/herobacktest1.jpg" alt="" />
     </div>
 </div>
 
@@ -23,65 +39,83 @@
     .hero-section {
         width: 100%;
         min-height: 90vh;
-        padding: 3rem 5%;
         box-sizing: border-box;
 
         background-color: var(--white);
 
         display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: clamp(2rem, 8vw, 10rem);
-    }
 
-    .hero-section h1 {
-        margin: 0;
-        font-size: clamp(2rem, 5vw, 70px);
+        align-items: stretch;
     }
 
     .heading {
         color: var(--black);
         min-width: 0;
+
+        flex: 1;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        box-sizing: border-box;
+
+        padding: 5% 5%;
+    }
+
+    .eyebrow {
+        color: var(--blue500);
+    }
+
+    h4 {
+        color: var(--grey800);
+        font-weight: 500;
     }
 
     .call-to-action {
         display: flex;
         gap: 1rem;
+
+        margin-bottom: 24px;
     }
 
-    @media (max-width: 768px) {
-        .hero-section {
-            flex-direction: column;
-            gap: 3rem;
-            padding: 3rem 8%;
-        }
+    .button {
+        border-radius: 8px;
+    }
 
-        .hero-image {
-            width: min(75%, 441px);
-        }
+    .contact {
+        background-color: var(--white);
+        color: var(--red400);
+        box-sizing: border-box;
+        border: 2px solid var(--red400);
+    }
+
+    ul {
+        list-style: none;
+
+        display: flex;
+        gap: 24px;
+
+        flex-wrap: wrap;
+    }
+
+    li {
+        padding: 24px;
+        border: 2px solid var(--grey100);
+
+        box-shadow: 12px 12px 2px 1px var(--grey100);
     }
 
     .hero-image {
-        position: relative;
-
-        position: relative;
-        width: min(40vw, 441px);
-        aspect-ratio: 441 / 500;
-        flex-shrink: 0;
+        flex: 1;
+        min-width: 0;
     }
 
-    .hero-image > div {
-        position: absolute;
-        inset: 0;
-    }
-
-    .foreground-image {
-        display: block;
-        width: 100%;
+    img {
         height: 100%;
-        object-fit: contain;
-
-        position: relative;
-        z-index: 100;
+        width: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
     }
 </style>

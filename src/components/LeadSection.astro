@@ -3,11 +3,14 @@
 
 <div id="lead-section">
     <div class="main">
-        <h1>Was ist ihr Anliegen?</h1>
+        <h2>Was ist ihr Anliegen?</h2>
+
+        <p>Beschreibung was man in der sektion macht</p>
+
         <form id="lead-form">
             <div class="form-step active" id="step-1">
                 <!--financeType-->
-                <h2>Titel</h2>
+                <h3>Was möchten Sie finanzieren?</h3>
                 <div class="grid-container">
                     <label class="grid-element card" for="Immobilienkauf">
                         Immobilienkauf{" "}
@@ -74,7 +77,7 @@
 
             <div class="form-step" id="step-2">
                 <!--objectType-->
-                <h2>Titel</h2>
+                <h2>Um welche Art von Immobilie handelt es sich?</h2>
 
                 <div class="grid-container">
                     <label
@@ -125,7 +128,7 @@
 
             <div class="form-step" id="step-3">
                 <!--objectAge-->
-                <h2>Titel</h2>
+                <h2>Wie alt ist die Immobilie?</h2>
 
                 <div class="grid-container">
                     <label class="grid-element card" for="Bestandsimmobilie">
@@ -153,7 +156,7 @@
 
             <div class="form-step" id="step-4">
                 <!--useCase-->
-                <h2>Titel</h2>
+                <h2>Wie möchten Sie die Immobilie nutzen?</h2>
 
                 <div class="grid-container">
                     <label class="grid-element card" for="Selbstbewohnt">
@@ -181,7 +184,7 @@
 
             <div class="form-step" id="step-5">
                 <!--plz-->
-                <h2>Titel</h2>
+                <h2>Wo befindet sich die Immobilie?</h2>
 
                 <label for="plz">PLZ des Objekts: </label>
                 <input
@@ -197,7 +200,7 @@
 
             <div class="form-step" id="step-6">
                 <!--property, livingArea-->
-                <h2>Titel</h2>
+                <h2>Wie groß ist die Immobilie?</h2>
 
                 <div>
                     <label for="property">Grundstück (qm)</label>
@@ -222,7 +225,7 @@
 
             <div class="form-step" id="step-7">
                 <!--status-->
-                <h2>Titel</h2>
+                <h2>Wie weit ist Ihr Vorhaben bereits fortgeschritten?</h2>
 
                 <div class="grid-container">
                     <label class="grid-element card" for="ObjektGefunden">
@@ -270,7 +273,7 @@
 
             <div class="form-step" id="step-8">
                 <!--borrower-->
-                <h2>Titel</h2>
+                <h2>Wie viele Personen möchten die Finanzierung aufnehmen?</h2>
 
                 <div class="grid-container">
                     <label class="grid-element card" for="OnePerson">
@@ -298,7 +301,9 @@
 
             <div class="form-step" id="step-9">
                 <!--firstName, lastName, phone, email, householdIncome, employment-->
-                <h2>Titel</h2>
+                <h2>
+                    Wie sieht Ihre persönliche und finanzielle Situation aus?
+                </h2>
 
                 <div>
                     <label for="firstName">Vorname</label>
@@ -353,7 +358,10 @@
 
             <div class="form-step" id="step-submit">
                 <!--?-->
-                <h2>Titel</h2>
+                <h2>
+                    Vielen Dank! Prüfen Sie Ihre Angaben und senden Sie Ihre
+                    Anfrage ab.
+                </h2>
 
                 <div class="btn-row">
                     <button type="submit">Abschicken</button>
@@ -362,7 +370,7 @@
 
             <div class="form-step" id="step-confirm">
                 <!--?-->
-                <h1>THANKSSS</h1>
+                <h1>Vielen Dank für Ihre Anfrage!</h1>
             </div>
         </form>
 
@@ -383,8 +391,9 @@
 
 <style>
     #lead-section {
-        min-height: 100vh;
-        background-color: var(--blue);
+        min-height: 90vh;
+        height: 90vh;
+        background-color: var(--grey800);
         padding: 40px 0px;
 
         display: flex;
@@ -398,18 +407,14 @@
         text-align: center;
 
         border: solid 1px var(--white);
-        border-radius: 40px;
+        border-radius: 20px;
 
         display: flex;
         flex-direction: column;
-        flex-basis: 750px;
-        height: 400px;
+        height: 90%;
+        width: 90%;
 
         padding: 30px 20px;
-    }
-
-    h1 {
-        flex-basis: 38px;
     }
 
     form {
@@ -507,7 +512,7 @@
 
         border-radius: 12px;
 
-        background-color: var(--orange);
+        background-color: var(--blue400);
         transition: width 0.2s;
     }
 
