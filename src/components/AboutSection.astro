@@ -2,57 +2,62 @@
 ---
 
 <div id="about-section">
-    <div class="image-container">
-        <img src="public/icons/hero.jpeg" alt="" class="foreground-image" />
-    </div>
+    <div class="about-container">
+        <div class="image-container">
+            <img
+                src="public/icons/hero.jpeg"
+                alt="Vincenzo Lombardo"
+                class="foreground-image"
+            />
+        </div>
 
-    <div class="content">
-        <h2>Vincenzo Lombardo</h2>
-        <br />
-        <h3>
-            Meine Leidenschaft ist es, Lösungen zu finden, wo andere bereits
-            aufgeben.
-        </h3>
-        <br />
-        <p>
-            Seit 2014 bin ich selbstständig in der Finanz und Immobilienbranche
-            tätig. Was mit einer klaren Vision begann, ist heute ein starkes
-            Unternehmen mit langjähriger Erfahrung, verlässlichen
-            Partnerschaften und einem engagierten Team.
-        </p>
-        <p>
-            Meine besondere Stärke liegt darin, individuelle
-            Finanzierungsmöglichkeiten zu erkennen, auch wenn wenig Eigenkapital
-            vorhanden ist, bestehende Kredite bestehen oder die Hausbank bereits
-            abgelehnt hat.
-        </p>
-        <p>
-            Denn nicht jeder Mensch passt in ein Standardmodell. Ich glaube an
-            persönliche Beratung, ehrliche Lösungen und langfristige
-            Partnerschaften.
-        </p>
+        <div class="content">
+            <h2>Vincenzo Lombardo</h2>
+
+            <h3>
+                Meine Leidenschaft ist es, Lösungen zu finden, wo andere bereits
+                aufgeben.
+            </h3>
+
+            <p>
+                Seit 2014 bin ich selbstständig in der Finanz und
+                Immobilienbranche tätig. Was mit einer klaren Vision begann, ist
+                heute ein starkes Unternehmen mit langjähriger Erfahrung,
+                verlässlichen Partnerschaften und einem engagierten Team.
+            </p>
+
+            <p>
+                Meine besondere Stärke liegt darin, individuelle
+                Finanzierungsmöglichkeiten zu erkennen, auch wenn wenig
+                Eigenkapital vorhanden ist, bestehende Kredite bestehen oder die
+                Hausbank bereits abgelehnt hat.
+            </p>
+
+            <p>
+                Denn nicht jeder Mensch passt in ein Standardmodell. Ich glaube
+                an persönliche Beratung, ehrliche Lösungen und langfristige
+                Partnerschaften.
+            </p>
+        </div>
     </div>
 </div>
 
 <style>
     #about-section {
-        min-height: 100vh;
+        min-height: 90vh;
 
         display: flex;
         justify-content: center;
         align-items: center;
+
+        background-color: var(--grey800);
     }
 
-    @media (max-width: 768px) {
-        .about-section {
-            flex-direction: column;
-            gap: 3rem;
-            padding: 3rem 8%;
-        }
+    .about-container {
+        display: flex;
+        gap: 80px;
 
-        .image-container {
-            width: min(75%, 441px);
-        }
+        color: var(--grey100);
     }
 
     .content {
