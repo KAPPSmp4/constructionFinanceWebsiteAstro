@@ -44,12 +44,21 @@
         <slot />
 
         <footer>
-            <small>© 2026 Vincenzo Lombardo - Baufinanzierungsberater</small>
+            <div class="credit-container">
+                <small>
+                    © 2026 Vincenzo Lombardo - Baufinanzierungsberater
+                </small>
+
+                <p>
+                    Designed und Entwickelt von{" "}
+                    <a href="https://github.com/KAPPSmp4">Marlon Paci</a>
+                </p>
+            </div>
 
             <nav class="cookies">
                 <ul>
                     <li>
-                        <a href="impressum.html">Impressum</a>
+                        <a href="src/pages/impressum.html">Impressum</a>
                     </li>
                     <li>
                         <a href="datenschutz.html">Datenschutz</a>
@@ -126,6 +135,18 @@
         align-items: center;
         justify-content: space-evenly;
         padding: 32px 0px;
+    }
+
+    .credit-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .credit-container a {
+        text-decoration: underline;
+        color: var(--red300);
     }
 </style>
 
