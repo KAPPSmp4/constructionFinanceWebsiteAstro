@@ -12,18 +12,6 @@
     </div>
 
     <div class="kontakt-grid">
-        <a class="card" href="tel:068062259">
-            <div class="icon-container">
-                <img
-                    src={`${import.meta.env.BASE_URL}/icons/phone-call.svg`}
-                    alt="telephone-symbol"
-                />
-            </div>
-            <span class="card-label">TELEFON</span>
-            <h3>06806 2259</h3>
-            <span class="card-action">Jetzt anrufen →</span>
-        </a>
-
         <a class="card" href="tel:+4917632892514">
             <div class="icon-container">
                 <img
@@ -36,6 +24,21 @@
             <span class="card-action">Jetzt anrufen →</span>
         </a>
 
+        <a
+            class="card"
+            href="https://api.whatsapp.com/send?phone=4917632892514"
+        >
+            <div class="icon-container">
+                <img
+                    src={`${import.meta.env.BASE_URL}/icons/whatsapp.svg`}
+                    alt="telephone-symbol"
+                />
+            </div>
+            <span class="card-label">WHATSAPP</span>
+            <h3>Sofort ins Privatgespräch</h3>
+            <span class="card-action">Jetzt schreiben →</span>
+        </a>
+
         <a class="card" href="mailto:Vincenzo.lombardo@wuestenrot.de">
             <div class="icon-container">
                 <img
@@ -43,8 +46,12 @@
                     alt="mail-symbol"
                 />
             </div>
-            <span class='card-label"'>E-MAIL</span>
-            <h3>Vincenzo.lombardo@wuestenrot.de</h3>
+            <span class="card-label">E-MAIL</span>
+            <h3>
+                Vincenzo.lombardo@
+                <wbr />
+                wuestenrot.de
+            </h3>
             <span class="card-action">E-Mail senden →</span>
         </a>
 
