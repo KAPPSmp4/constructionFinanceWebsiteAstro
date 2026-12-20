@@ -12,32 +12,38 @@
         </div>
 
         <div class="content">
-            <h2>Vincenzo Lombardo</h2>
+            <div class="about-label">
+                <span>ÜBER MICH</span>
+                <span class="about-line"></span>
+            </div>
 
-            <h3>
+            <h2 class="about-name">Vincenzo Lombardo</h2>
+
+            <p class="about-headline">
                 Meine Leidenschaft ist es, Lösungen zu finden, wo andere bereits
                 aufgeben.
-            </h3>
-
-            <p>
-                Seit 2014 bin ich selbstständig in der Finanz und
-                Immobilienbranche tätig. Was mit einer klaren Vision begann, ist
-                heute ein starkes Unternehmen mit langjähriger Erfahrung,
-                verlässlichen Partnerschaften und einem engagierten Team.
             </p>
 
-            <p>
-                Meine besondere Stärke liegt darin, individuelle
-                Finanzierungsmöglichkeiten zu erkennen, auch wenn wenig
-                Eigenkapital vorhanden ist, bestehende Kredite bestehen oder die
-                Hausbank bereits abgelehnt hat.
-            </p>
-
-            <p>
-                Denn nicht jeder Mensch passt in ein Standardmodell. Ich glaube
-                an persönliche Beratung, ehrliche Lösungen und langfristige
-                Partnerschaften.
-            </p>
+            <div class="about-text">
+                <p>
+                    Seit 2014 bin ich selbstständig in der Finanz- und
+                    Immobilienbranche tätig. Was mit einer klaren Vision begann,
+                    ist heute ein starkes Unternehmen mit langjähriger
+                    Erfahrung, verlässlichen Partnerschaften und einem
+                    engagierten Team.
+                </p>
+                <p>
+                    Meine besondere Stärke liegt darin, individuelle
+                    Finanzierungsmöglichkeiten zu erkennen, auch wenn wenig
+                    Eigenkapital vorhanden ist, bestehende Kredite bestehen oder
+                    die Hausbank bereits abgelehnt hat.
+                </p>
+                <p>
+                    Denn nicht jeder Mensch passt in ein Standardmodell. Ich
+                    glaube an persönliche Beratung, ehrliche Lösungen und
+                    langfristige Partnerschaften.
+                </p>
+            </div>
         </div>
     </div>
 </div>
@@ -84,7 +90,54 @@
         height: 100%;
         object-fit: contain;
 
-        position: relative;
-        z-index: 100;
+        border-radius: 16px;
+    }
+
+    .about-label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .about-label span:first-child {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        color: var(--red500);
+    }
+
+    .about-line {
+        width: 48px;
+        height: 2px;
+        background-color: var(--red500);
+    }
+
+    .about-name {
+        font-size: clamp(2.1rem, 4vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: #ffffff;
+        margin: 0 0 18px 0;
+    }
+
+    .about-headline {
+        font-size: clamp(1.2rem, 2vw, 1.55rem);
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--blue100);
+        margin: 0 0 28px 0;
+    }
+
+    .about-text p {
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--grey100);
+        margin-bottom: 20px;
+    }
+
+    .about-text p:last-child {
+        margin-bottom: 0;
     }
 </style>

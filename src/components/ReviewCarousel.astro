@@ -20,7 +20,23 @@ const reviews = shuffledReviews.slice(0, 10);
 ---
 
 <div id="review-section">
-    <h2>HIER SIND REVIEWS</h2>
+    <div class="review-header">
+        <div class="review-label">
+            <span class="review-line"></span>
+            <h3>REVIEWS</h3>
+            <span class="review-line"></span>
+        </div>
+        <h2>Das sagen meine Kunden</h2>
+        <span class="review-line"></span>
+        <h4>
+            Hier ist ein Ausschnitt meiner Google-Bewertungen und Feedbacks.
+        </h4>
+    </div>
+
+    <div class="line-container">
+        <span class="line two"></span>
+        <span class="line one"></span>
+    </div>
 
     <div class="scroller">
         <ul class="review-list scroller__inner">
@@ -31,22 +47,113 @@ const reviews = shuffledReviews.slice(0, 10);
             ))}
         </ul>
     </div>
+
+    <div class="line-container">
+        <span class="line one"></span>
+        <span class="line two"></span>
+    </div>
 </div>
 
 <style>
     #review-section {
-        min-height: 100vh;
-        background-color: var(--blue400);
-        padding-bottom: 60px;
-
+        padding: 120px 6%;
         display: flex;
         flex-direction: column;
-        justify-items: center;
         align-items: center;
+
+        background-color: var(--white);
+    }
+
+    .review-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .review-line {
+        width: 48px;
+        height: 2px;
+        background-color: var(--red500);
+    }
+
+    .review-header {
+        max-width: 650px;
+        text-align: center;
+        margin-bottom: 64px;
+    }
+
+    .review-header h3 {
+        color: var(--red500);
+        font-weight: 600;
+        letter-spacing: 3px;
+        margin-bottom: 16px;
+    }
+
+    .review-header h2 {
+        margin-bottom: 20px;
+    }
+
+    .review-header h4 {
+        color: var(--blue500);
+    }
+
+    .line-container {
+        display: flex;
+        flex-direction: column;
+        width: 80%;
+
+        align-items: center;
+    }
+
+    .line {
+        height: 4px;
+        margin: 2px 0;
+    }
+
+    .one {
+        width: 100%;
+        background-color: var(--grey700);
+        -webkit-mask: linear-gradient(
+            90deg,
+            transparent,
+            white 10%,
+            white 90%,
+            transparent
+        );
+        mask: linear-gradient(
+            90deg,
+            transparent,
+            white 10%,
+            white 90%,
+            transparent
+        );
+    }
+
+    .two {
+        width: 90%;
+        background-color: var(--grey600);
+        -webkit-mask: linear-gradient(
+            90deg,
+            transparent,
+            white 10%,
+            white 90%,
+            transparent
+        );
+        mask: linear-gradient(
+            90deg,
+            transparent,
+            white 10%,
+            white 90%,
+            transparent
+        );
     }
 
     .scroller {
         max-width: 90%;
+        background-color: var(--grey800);
+        margin: 2px 0;
     }
 
     .scroller__inner {
@@ -55,6 +162,8 @@ const reviews = shuffledReviews.slice(0, 10);
         flex-wrap: wrap;
 
         justify-content: center;
+
+        background-color: var(--grey800);
     }
 
     .scroller[data-animated="true"] {
@@ -62,15 +171,15 @@ const reviews = shuffledReviews.slice(0, 10);
         -webkit-mask: linear-gradient(
             90deg,
             transparent,
-            white 20%,
-            white 80%,
+            white 15%,
+            white 85%,
             transparent
         );
         mask: linear-gradient(
             90deg,
             transparent,
-            white 20%,
-            white 80%,
+            white 15%,
+            white 85%,
             transparent
         );
     }

@@ -7,13 +7,13 @@
             <h2>Unverbindliches Angebot anfragen</h2>
             <p>
                 Fragen Sie jetzt mit wenigen Klicks Ihr kostenloses und
-                unverbindliches Angebot an, gerne auch, wenn Sie Ihre
+                unverbindliches Angebot an. Gerne auch, wenn Sie Ihre
                 Wunschimmobilie noch nicht gefunden haben.
             </p>
         </div>
 
         <form id="lead-form">
-            <div class="form-step active" id="step-1">
+            <div class="form-step" id="step-1">
                 <!--financeType-->
                 <h4>Was möchten Sie finanzieren?</h4>
                 <div class="grid-container">
@@ -86,7 +86,7 @@
                 <!--objectType-->
                 <h4>Um welche Art von Immobilie handelt es sich?</h4>
 
-                <div class="grid-container">
+                <div class="grid-container-two">
                     <label
                         class="grid-element card card"
                         for="Eigentumswohnung"
@@ -137,27 +137,31 @@
                 <!--objectAge-->
                 <h4>Wie alt ist die Immobilie?</h4>
 
-                <div class="grid-container">
-                    <label class="grid-element card" for="Bestandsimmobilie">
-                        <span class="card-text">Bestandsimmobilie</span>
-                        <input
-                            type="radio"
-                            id="Bestandsimmobilie"
-                            name="objectAge"
-                            value="Bestandsimmobilie"
-                            required
-                        />
-                    </label>
-
-                    <label class="grid-element card" for="Neubau">
-                        <span class="card-text">Neubau / Erstbezug</span>
-                        <input
-                            type="radio"
-                            id="Neubau"
-                            name="objectAge"
-                            value="Neubau / Erstbezug"
-                        />
-                    </label>
+                <div class="flex-container">
+                    <div class="grid-container-two">
+                        <label
+                            class="grid-element card"
+                            for="Bestandsimmobilie"
+                        >
+                            <span class="card-text">Bestandsimmobilie</span>
+                            <input
+                                type="radio"
+                                id="Bestandsimmobilie"
+                                name="objectAge"
+                                value="Bestandsimmobilie"
+                                required
+                            />
+                        </label>
+                        <label class="grid-element card" for="Neubau">
+                            <span class="card-text">Neubau / Erstbezug</span>
+                            <input
+                                type="radio"
+                                id="Neubau"
+                                name="objectAge"
+                                value="Neubau / Erstbezug"
+                            />
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -165,27 +169,28 @@
                 <!--useCase-->
                 <h4>Wie möchten Sie die Immobilie nutzen?</h4>
 
-                <div class="grid-container">
-                    <label class="grid-element card" for="Selbstbewohnt">
-                        <span class="card-text">Selbstbewohnt</span>
-                        <input
-                            type="radio"
-                            id="Selbstbewohnt"
-                            name="useCase"
-                            value="Selbstbewohnt"
-                            required
-                        />
-                    </label>
-
-                    <label class="grid-element card" for="Vermietet">
-                        <span class="card-text">Vermietet</span>
-                        <input
-                            type="radio"
-                            id="Vermietet"
-                            name="useCase"
-                            value="Vermietet"
-                        />
-                    </label>
+                <div class="flex-container">
+                    <div class="grid-container-two">
+                        <label class="grid-element card" for="Selbstbewohnt">
+                            <span class="card-text">Selbstbewohnt</span>
+                            <input
+                                type="radio"
+                                id="Selbstbewohnt"
+                                name="useCase"
+                                value="Selbstbewohnt"
+                                required
+                            />
+                        </label>
+                        <label class="grid-element card" for="Vermietet">
+                            <span class="card-text">Vermietet</span>
+                            <input
+                                type="radio"
+                                id="Vermietet"
+                                name="useCase"
+                                value="Vermietet"
+                            />
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -193,40 +198,47 @@
                 <!--plz-->
                 <h4>Wo befindet sich die Immobilie?</h4>
 
-                <label for="plz">PLZ des Objekts: </label>
-                <input
-                    type="text"
-                    id="plz"
-                    name="plz"
-                    inputmode="numeric"
-                    minlength="5"
-                    maxlength="5"
-                    required
-                />
+                <div class="input-container">
+                    <div>
+                        <label for="plz">PLZ des Objekts: </label>
+                        <input
+                            type="text"
+                            id="plz"
+                            name="plz"
+                            inputmode="numeric"
+                            minlength="5"
+                            maxlength="5"
+                            required
+                        />
+                    </div>
+                </div>
             </div>
 
             <div class="form-step" id="step-6">
                 <!--property, livingArea-->
                 <h4>Wie groß ist die Immobilie?</h4>
 
-                <div>
-                    <label for="property">Grundstück (qm)</label>
-                    <input
-                        type="number"
-                        id="property"
-                        name="property"
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label for="livingArea">Wohnfläche (qm)</label>
-                    <input
-                        type="number"
-                        id="livingArea"
-                        name="livingArea"
-                        required
-                    />
+                <div class="input-container">
+                    <div class="flex-container">
+                        <div>
+                            <label for="property">Grundstück (qm)</label>
+                            <input
+                                type="number"
+                                id="property"
+                                name="property"
+                                required
+                            />
+                        </div>
+                        <div>
+                            <label for="livingArea">Wohnfläche (qm)</label>
+                            <input
+                                type="number"
+                                id="livingArea"
+                                name="livingArea"
+                                required
+                            />
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -234,7 +246,7 @@
                 <!--status-->
                 <h4>Wie weit ist Ihr Vorhaben bereits fortgeschritten?</h4>
 
-                <div class="grid-container">
+                <div class="grid-container-two">
                     <label class="grid-element card" for="ObjektGefunden">
                         <span class="card-text">Objekt gefunden</span>
                         <input
@@ -282,27 +294,28 @@
                 <!--borrower-->
                 <h4>Wie viele Personen möchten die Finanzierung aufnehmen?</h4>
 
-                <div class="grid-container">
-                    <label class="grid-element card" for="OnePerson">
-                        <span class="card-text">1 Person</span>
-                        <input
-                            type="radio"
-                            id="OnePerson"
-                            name="borrower"
-                            value="1 Person"
-                            required
-                        />
-                    </label>
-
-                    <label class="grid-element card" for="TwoPerson">
-                        <span class="card-text">2 Personen</span>
-                        <input
-                            type="radio"
-                            id="TwoPerson"
-                            name="borrower"
-                            value="2 Personen"
-                        />
-                    </label>
+                <div class="flex-container">
+                    <div class="grid-container-two">
+                        <label class="grid-element card" for="OnePerson">
+                            <span class="card-text">1 Person</span>
+                            <input
+                                type="radio"
+                                id="OnePerson"
+                                name="borrower"
+                                value="1 Person"
+                                required
+                            />
+                        </label>
+                        <label class="grid-element card" for="TwoPerson">
+                            <span class="card-text">2 Personen</span>
+                            <input
+                                type="radio"
+                                id="TwoPerson"
+                                name="borrower"
+                                value="2 Personen"
+                            />
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -312,54 +325,62 @@
                     Wie sieht Ihre persönliche und finanzielle Situation aus?
                 </h4>
 
-                <div>
-                    <label for="firstName">Vorname</label>
-                    <input
-                        type="text"
-                        id="firstName"
-                        name="firstName"
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label for="lastName">Nachname</label>
-                    <input type="text" id="lastName" name="lastName" required />
-                </div>
-
-                <div>
-                    <label for="phone">Telefonnummer</label>
-                    <input type="tel" id="phone" name="phone" required />
-                </div>
-
-                <div>
-                    <label for="email">E-mail Adresse</label>
-                    <input type="email" id="email" name="email" required />
-                </div>
-
-                <div>
-                    <label for="householdIncome">
-                        Monatliches Haushaltsnettoeinkommen (&euro;)
-                    </label>
-                    <input
-                        type="number"
-                        id="householdIncome"
-                        name="householdIncome"
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label for="">Art der Beschäftigung</label>
-                    <select name="employment" id="employment" required>
-                        <option value="Angestellter/Angestellte">
-                            Angestellter/Angestellte
-                        </option>
-                        <option value="Beamter/Beamte">Beamter/Beamte</option>
-                        <option value="Selbstständiger">Selbstständiger</option>
-                        <option value="Rentner">Rentner</option>
-                        <option value="Sonstiges">Sonstiges</option>
-                    </select>
+                <div class="input-container">
+                    <div class="flex-container">
+                        <div>
+                            <label for="firstName">Vorname</label>
+                            <input
+                                type="text"
+                                id="firstName"
+                                name="firstName"
+                                required
+                            />
+                        </div>
+                        <div>
+                            <label for="lastName">Nachname</label>
+                            <input
+                                type="text"
+                                id="lastName"
+                                name="lastName"
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div>
+                        <label for="phone">Telefonnummer</label>
+                        <input type="tel" id="phone" name="phone" required />
+                    </div>
+                    <div>
+                        <label for="email">E-mail Adresse</label>
+                        <input type="email" id="email" name="email" required />
+                    </div>
+                    <div>
+                        <label for="householdIncome">
+                            Monatliches Haushaltsnettoeinkommen (&euro;)
+                        </label>
+                        <input
+                            type="number"
+                            id="householdIncome"
+                            name="householdIncome"
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label for="">Art der Beschäftigung</label>
+                        <select name="employment" id="employment" required>
+                            <option value="Angestellter/Angestellte">
+                                Angestellter/Angestellte
+                            </option>
+                            <option value="Beamter/Beamte">
+                                Beamter/Beamte
+                            </option>
+                            <option value="Selbstständiger">
+                                Selbstständiger
+                            </option>
+                            <option value="Rentner">Rentner</option>
+                            <option value="Sonstiges">Sonstiges</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
@@ -370,6 +391,54 @@
                     Anfrage ab.
                 </h4>
 
+                <div class="info-container">
+                    <p>
+                        Name: <span id="displayName"></span>
+                    </p>
+                    <p>
+                        Telefonnummer: <span id="displayPhone"></span>
+                    </p>
+                    <p>
+                        E-mail: <span id="displayEmail"></span>
+                    </p>
+                    <p>
+                        Monatliches Haushaltsnettoeinkommen (€):{" "}
+                        <span id="displayIncome"></span>
+                    </p>
+                    <p>
+                        Art der Beschäftigung:{" "}
+                        <span id="displayEmployment"></span>
+                    </p>
+                    <p>
+                        Art der Finanzierung:{" "}
+                        <span id="displayFinanceType"></span>
+                    </p>
+                    <p>
+                        Art des Objekts: <span id="displayObjectType"></span>
+                    </p>
+                    <p>
+                        Bestand oder Neubau: <span id="displayObjectAge"></span>
+                    </p>
+                    <p>
+                        Anwendungsfall: <span id="displayUseCase"></span>
+                    </p>
+                    <p>
+                        Postleitzahl: <span id="displayPlz"></span>
+                    </p>
+                    <p>
+                        Grundstück: <span id="displayProperty"></span>
+                    </p>
+                    <p>
+                        Wohnfläche: <span id="displayLivingArea"></span>
+                    </p>
+                    <p>
+                        Status: <span id="displayStatus"></span>
+                    </p>
+                    <p>
+                        Darlehensnehmer: <span id="displayBorrower"></span>
+                    </p>
+                </div>
+
                 <div class="btn-row">
                     <button type="submit">Abschicken</button>
                 </div>
@@ -377,13 +446,28 @@
 
             <div class="form-step" id="step-confirm">
                 <!--?-->
-                <h1>Vielen Dank für Ihre Anfrage!</h1>
+                <h2>Vielen Dank für Ihre Anfrage!</h2>
+
+                <div class="finish-container">
+                    <p>
+                        Ihre Angaben wurden erfolgreich übermittelt und wir
+                        werden uns schnellstmöglich bei Ihnen melden.
+                    </p>
+                    <p>
+                        Bei Rückfragen stehen wir Ihnen selbstverständlich gerne
+                        zur Verfügung.
+                    </p>
+                    <p>
+                        Wir freuen uns darauf, Sie bei Ihrem Vorhaben zu
+                        unterstützen!
+                    </p>
+                </div>
             </div>
         </form>
 
-        <!-- <div class="progress">
+        <div class="progress">
             <div class="progress-fill"></div>
-        </div>-->
+        </div>
 
         <div class="btn-row">
             <button type="button" id="return-button">
@@ -398,14 +482,34 @@
 
 <style>
     #lead-section {
-        min-height: 90vh;
-        height: 90vh;
+        min-height: 80vh;
         background-color: var(--grey800);
         padding: 40px 0px;
 
         display: flex;
         justify-content: center;
         gap: 100px;
+    }
+
+    .main {
+        background-color: var(--white);
+        color: var(--black);
+        text-align: center;
+
+        border-radius: 20px;
+
+        display: flex;
+        flex-direction: column;
+        min-height: 90%;
+        width: 90%;
+
+        padding: 30px 20px;
+        box-sizing: border-box;
+    }
+
+    .header {
+        text-align: center;
+        flex-shrink: 0;
     }
 
     .header h2 {
@@ -419,25 +523,27 @@
         margin-bottom: 50px;
     }
 
-    .main {
-        background-color: var(--white);
-        color: var(--black);
-        text-align: center;
-
-        border-radius: 20px;
-
+    .finish-container {
+        padding: 20px 0;
         display: flex;
         flex-direction: column;
-        height: 90%;
-        width: 90%;
+        justify-content: space-evenly;
+        flex: 1;
+    }
 
-        padding: 30px 20px;
+    .finish-container p {
+        color: var(--grey600);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.7;
     }
 
     form {
         display: flex;
-        justify-content: center;
-        align-items: center;
+        flex-direction: column;
+        text-align: center;
+
+        flex: 1;
     }
 
     form h4 {
@@ -451,7 +557,10 @@
     }
 
     .active {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
     }
 
     /*  */
@@ -460,11 +569,19 @@
         padding: 0px 50px;
 
         display: grid;
-        grid-template-rows: 1fr 1fr;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
         gap: 14px;
 
-        margin-bottom: 80px;
+        flex: 1;
+    }
+    .grid-container-two {
+        padding: 0px 50px;
+
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+
+        flex: 1;
     }
 
     .grid-element:has(input[type="radio"]:checked) {
@@ -480,6 +597,8 @@
 
         padding: 60px 26px;
         min-width: 0;
+
+        cursor: pointer;
 
         text-decoration: none;
         color: inherit;
@@ -508,6 +627,7 @@
     }
 
     .card-text {
+        font-weight: 600;
     }
 
     input[type="radio"] {
@@ -541,9 +661,12 @@
         width: 90%;
 
         border-radius: 12px;
-        margin-bottom: 12px;
+        margin-top: 40px;
+        margin-bottom: 36px;
 
         align-self: center;
+
+        flex-shrink: 0;
     }
 
     .progress-fill {
@@ -561,6 +684,125 @@
     .btn-row {
         display: flex;
         justify-content: space-evenly;
+
+        flex-shrink: 0;
+    }
+
+    /* General input styling */
+    #lead-section input:not([type="radio"]),
+    #lead-section select {
+        width: 100%;
+        max-width: 500px;
+        height: 54px;
+        padding: 0 16px;
+
+        background: #ffffff;
+        border: 1.5px solid #dedede;
+        border-radius: 9px;
+
+        font-size: 16px;
+        font-family: inherit;
+        color: #222222;
+
+        outline: none;
+        box-sizing: border-box;
+
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    /* Focus state */
+    #lead-section input:not([type="radio"]):focus,
+    #lead-section select:focus {
+        border-color: #28699e;
+        box-shadow: 0 0 0 3px rgba(40, 105, 158, 0.12);
+    }
+
+    /* Placeholder */
+    #lead-section input::placeholder {
+        color: #aaaaaa;
+    }
+
+    /* Labels */
+    #lead-section .form-step label:not(.card) {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #333333;
+    }
+
+    /* Select dropdown */
+    #lead-section select {
+        cursor: pointer;
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+        #lead-section input:not([type="radio"]),
+        #lead-section select {
+            max-width: 100%;
+            height: 52px;
+        }
+    }
+
+    .input-container {
+        flex: 1;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+
+        padding-bottom: 32px;
+    }
+
+    .flex-container {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        flex: 1;
+    }
+
+    #step-submit .info-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 20px;
+        padding: 25px 5rem;
+        margin-bottom: 24px;
+        width: 80%;
+        border: 1px solid #e8e8e8;
+        border-radius: 12px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Individual information rows */
+    #step-submit .info-container p {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        padding: 13px 0;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: var(--grey500);
+    }
+
+    /* Values */
+    #step-submit .info-container span {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--grey900);
+        overflow-wrap: anywhere;
+    }
+
+    /* Remove border from last rows */
+    #step-submit .info-container p:nth-last-child(-n + 2) {
+        border-bottom: none;
     }
 </style>
 
