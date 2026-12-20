@@ -1,7 +1,7 @@
 ---
 author: Kati Val
 date: 29/06/2026
-profile_picture: public/profilePics/kati-val.png
+profile_picture: profilePics/kati-val.png
 stars: "5"
 ---
 

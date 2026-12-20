@@ -1,7 +1,7 @@
 ---
 author: Rosina Salerno
 date: 19/12/2023
-profile_picture: public/profilePics/rosina-salerno.png
+profile_picture: profilePics/rosina-salerno.png
 stars: "5"
 ---
 

@@ -1,7 +1,7 @@
 ---
 author: Martin Pfeifer
 date: 05/03/2024
-profile_picture: public/profilePics/martin-pfeifer.png
+profile_picture: profilePics/martin-pfeifer.png
 stars: "5"
 ---
 

@@ -1,7 +1,7 @@
 ---
 author: Aline W
 date: 26/03/2022
-profile_picture: public/profilePics/aline-w.png
+profile_picture: profilePics/aline-w.png
 stars: "5"
 ---
 

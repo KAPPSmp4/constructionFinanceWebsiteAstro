@@ -1,7 +1,7 @@
 ---
 author: Malefikus
 date: 30/09/2026
-profile_picture: public/profilePics/malefikus.png
+profile_picture: profilePics/malefikus.png
 stars: "5"
 ---
 

@@ -1,7 +1,7 @@
 ---
 author: calledlucaa
 date: 02/10/2026
-profile_picture: public/profilePics/calledlucaa.png
+profile_picture: profilePics/calledlucaa.png
 stars: "5"
 ---
 

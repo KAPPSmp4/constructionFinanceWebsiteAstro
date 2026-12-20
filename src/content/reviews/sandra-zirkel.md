@@ -1,7 +1,7 @@
 ---
 author: Sandra Zirkel
 date: 17/04/2025
-profile_picture: public/profilePics/sandra-zirkel.png
+profile_picture: profilePics/sandra-zirkel.png
 stars: "5"
 ---
 

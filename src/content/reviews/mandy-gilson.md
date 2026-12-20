@@ -1,7 +1,7 @@
 ---
 author: Mandy Gilson
 date: 07/09/2024
-profile_picture: public/profilePics/mandy-gilson.png
+profile_picture: profilePics/mandy-gilson.png
 stars: "5"
 ---
 

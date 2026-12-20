@@ -1,7 +1,7 @@
 ---
 author: Ramona Brunnet
 date: 02/11/2025
-profile_picture: public/profilePics/ramona-brunnet.png
+profile_picture: profilePics/ramona-brunnet.png
 stars: "5"
 ---
 

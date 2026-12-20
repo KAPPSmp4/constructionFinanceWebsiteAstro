@@ -1,7 +1,7 @@
 ---
 author: F G
 date: 26/03/2025
-profile_picture: public/profilePics/f-g.png
+profile_picture: profilePics/f-g.png
 stars: "5"
 ---
 

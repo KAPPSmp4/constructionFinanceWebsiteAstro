@@ -1,7 +1,7 @@
 ---
 author: Markus Nalbach
 date: 13/04/2026
-profile_picture: public/profilePics/markus-nalbach.png
+profile_picture: profilePics/markus-nalbach.png
 stars: "5"
 ---
 

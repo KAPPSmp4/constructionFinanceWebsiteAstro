@@ -1,7 +1,7 @@
 ---
 author: Enrico Flavio La Russa
 date: 29/10/2021
-profile_picture: public/profilePics/enrico-flavio-la-russa.png
+profile_picture: profilePics/enrico-flavio-la-russa.png
 stars: "5"
 ---
 

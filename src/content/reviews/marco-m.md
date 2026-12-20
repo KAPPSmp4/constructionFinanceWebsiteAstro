@@ -1,7 +1,7 @@
 ---
 author: Marco M.
 date: 21/11/2024
-profile_picture: public/profilePics/marco-m.png
+profile_picture: profilePics/marco-m.png
 stars: "5"
 ---
 

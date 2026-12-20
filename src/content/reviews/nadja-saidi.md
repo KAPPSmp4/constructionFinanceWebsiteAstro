@@ -1,7 +1,7 @@
 ---
 author: Nadja Saidi
 date: 23/01/2025
-profile_picture: public/profilePics/nadja-saidi.png
+profile_picture: profilePics/nadja-saidi.png
 stars: "5"
 ---
 

@@ -1,7 +1,7 @@
 ---
 author: Antonio Pecoraro
 date: 05/12/2022
-profile_picture: public/profilePics/antonio-pecoraro.png
+profile_picture: profilePics/antonio-pecoraro.png
 stars: "5"
 ---
 

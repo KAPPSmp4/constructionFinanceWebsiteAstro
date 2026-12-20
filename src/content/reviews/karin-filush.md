@@ -1,7 +1,7 @@
 ---
 author: Karin Filusch
 date: 22/12/2025
-profile_picture: public/profilePics/karin-filusch.png
+profile_picture: profilePics/karin-filusch.png
 stars: "5"
 ---
 

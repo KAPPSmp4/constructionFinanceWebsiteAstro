@@ -1,7 +1,7 @@
 ---
 author: Gianniglione
 date: 06/12/2022
-profile_picture: public/profilePics/gianniglione.png
+profile_picture: profilePics/gianniglione.png
 stars: "5"
 ---
 

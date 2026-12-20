@@ -1,7 +1,7 @@
 ---
 author: Ali jj
 date: 16/11/2023
-profile_picture: public/profilePics/ali-jj.png
+profile_picture: profilePics/ali-jj.png
 stars: "5"
 ---
 
