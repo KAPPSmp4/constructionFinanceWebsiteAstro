@@ -6,7 +6,9 @@
         <h3>
             <span class="eyebrow">Baufinanzierung in Riegelsberg</span>
         </h3>
+
         <h1>Raus aus der Miete und rein ins Eigenheim</h1>
+
         <h4>
             Ich bin Ihr persönlicher Ansprechpartner für Baufinanzierungen,
             Immobilien und individuelle Finanzlösungen. Ob wenig Eigenkapital,
@@ -14,10 +16,12 @@
             gemeinsam finden wir Möglichkeiten, die zu Ihrer Lebenssituation
             passen.
         </h4>
+
         <div class="call-to-action">
             <a href="#lead-section" class="button">
                 Kostenlose Beratung anfragen
             </a>
+
             <a href="#kontakt-section" class="button contact">
                 Kontaktieren Sie mich persönlich
             </a>
@@ -39,22 +43,21 @@
 </div>
 
 <style>
+    /* Main hero section */
     .hero-section {
         width: 100%;
         min-height: 90vh;
         box-sizing: border-box;
-
         background-color: var(--white);
 
         display: flex;
-
         align-items: stretch;
     }
 
+    /* Left content */
     .heading {
         color: var(--black);
         min-width: 0;
-
         flex: 1;
 
         display: flex;
@@ -62,28 +65,38 @@
         justify-content: center;
 
         box-sizing: border-box;
-
-        padding: 5% 5%;
+        padding: 5%;
     }
 
     .eyebrow {
         color: var(--blue500);
     }
 
-    h4 {
-        color: var(--grey800);
-        font-weight: 500;
+    .heading h1 {
+        font-size: clamp(2rem, 3.5vw, 3.5rem);
+        line-height: 1.15;
+        overflow-wrap: break-word;
     }
 
+    .heading h4 {
+        color: var(--grey800);
+        font-weight: 500;
+        font-size: clamp(1rem, 1.2vw, 1.2rem);
+        line-height: 1.6;
+    }
+
+    /* Buttons */
     .call-to-action {
         display: flex;
+        flex-wrap: wrap;
         gap: 1rem;
-
         margin-bottom: 24px;
     }
 
     .button {
         border-radius: 8px;
+        text-align: center;
+        max-width: 100%;
     }
 
     .contact {
@@ -93,32 +106,160 @@
         border: 2px solid var(--red400);
     }
 
-    ul {
+    /* Statistics */
+    .heading ul {
         list-style: none;
-
         display: flex;
-        gap: 24px;
-
         flex-wrap: wrap;
+        gap: 16px;
+        padding: 0;
+        margin: 0;
     }
 
-    li {
-        padding: 24px;
+    .heading li {
+        padding: 20px;
         border: 2px solid var(--grey100);
-
         box-shadow: 6px 6px 4px 1px var(--grey100);
+        flex: 1 1 140px;
+        min-width: 0;
+        text-align: center;
     }
 
+    /* Right image */
     .hero-image {
         flex: 1;
         min-width: 0;
+        display: flex;
     }
 
-    img {
+    .hero-image img {
         height: 100%;
         width: 100%;
         display: block;
         object-fit: cover;
         object-position: center;
+    }
+
+    /* Laptop screens */
+    @media (max-width: 1200px) {
+        .heading {
+            padding: 4%;
+        }
+
+        .heading li {
+            padding: 16px;
+        }
+
+        .call-to-action {
+            gap: 12px;
+        }
+    }
+
+    /* Tablets */
+    @media (max-width: 900px) {
+        .hero-section {
+            min-height: auto;
+        }
+
+        .heading {
+            padding: 40px 30px;
+        }
+
+        .hero-image {
+            flex: 0.8;
+        }
+
+        .heading h1 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .call-to-action {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .call-to-action .button {
+            width: 100%;
+        }
+    }
+
+    /* Mobile phones */
+    @media (max-width: 768px) {
+        .hero-section {
+            flex-direction: column;
+            min-height: auto;
+        }
+
+        .heading {
+            width: 100%;
+            padding: 40px 24px;
+            order: 1;
+        }
+
+        .heading h1 {
+            font-size: clamp(2rem, 8vw, 2.8rem);
+            line-height: 1.2;
+        }
+
+        .heading h4 {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 350px;
+            order: 2;
+        }
+
+        .hero-image img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .call-to-action {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .call-to-action .button {
+            width: 100%;
+            padding: 14px 18px;
+        }
+
+        .heading ul {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .heading li {
+            padding: 16px;
+            text-align: center;
+        }
+    }
+
+    /* Small mobile screens */
+    @media (max-width: 480px) {
+        .heading {
+            padding: 32px 18px;
+        }
+
+        .heading h1 {
+            font-size: 2rem;
+        }
+
+        .heading h3 {
+            font-size: 1rem;
+        }
+
+        .hero-image {
+            height: 260px;
+        }
+
+        .heading li {
+            font-size: 14px;
+        }
     }
 </style>
