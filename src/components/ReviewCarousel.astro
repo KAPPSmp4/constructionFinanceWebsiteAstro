@@ -52,12 +52,22 @@ const reviews = shuffledReviews.slice(0, 10);
         <span class="line one"></span>
         <span class="line two"></span>
     </div>
+
+    <button
+        class="carousel-toggle"
+        type="button"
+        aria-label="Pause Bewertungen"
+        aria-pressed="false"
+    >
+        <span class="toggle-icon">Ⅱ</span>
+        <span class="toggle-text">Pause</span>
+    </button>
 </div>
 
 <style>
     /* =========================================
-       REVIEW SECTION
-    ========================================= */
+                           REVIEW SECTION
+                        ========================================= */
 
     #review-section {
         width: 100%;
@@ -73,8 +83,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       REVIEW HEADER
-    ========================================= */
+                           REVIEW HEADER
+                        ========================================= */
 
     .review-header {
         width: 100%;
@@ -120,8 +130,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       DECORATIVE LINES
-    ========================================= */
+                           DECORATIVE LINES
+                        ========================================= */
 
     .line-container {
         display: flex;
@@ -181,8 +191,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       REVIEW SCROLLER
-    ========================================= */
+                           REVIEW SCROLLER
+                        ========================================= */
 
     .scroller {
         width: 100%;
@@ -211,8 +221,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       REVIEW CARDS
-    ========================================= */
+                           REVIEW CARDS
+                        ========================================= */
 
     .review-list {
         gap: 1.5rem;
@@ -226,8 +236,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       ANIMATION
-    ========================================= */
+                           ANIMATION
+                        ========================================= */
 
     .scroller[data-animated="true"] {
         overflow: hidden;
@@ -258,8 +268,11 @@ const reviews = shuffledReviews.slice(0, 10);
             var(--_animation-direction, forwards) linear infinite;
     }
 
-    .scroller[data-animated="true"]:hover .scroller__inner {
-        animation-play-state: paused;
+    /* Pause animation only on devices with a real mouse */
+    @media (hover: hover) and (pointer: fine) {
+        .scroller[data-animated="true"]:hover .scroller__inner {
+            animation-play-state: paused;
+        }
     }
 
     @keyframes scroll {
@@ -269,8 +282,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       LAPTOP
-    ========================================= */
+                           LAPTOP
+                        ========================================= */
 
     @media (max-width: 1200px) {
         #review-section {
@@ -291,8 +304,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       TABLET
-    ========================================= */
+                           TABLET
+                        ========================================= */
 
     @media (max-width: 900px) {
         #review-section {
@@ -326,8 +339,8 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       MOBILE
-    ========================================= */
+                           MOBILE
+                        ========================================= */
 
     @media (max-width: 600px) {
         #review-section {
@@ -401,42 +414,128 @@ const reviews = shuffledReviews.slice(0, 10);
     }
 
     /* =========================================
-       SMALL MOBILE
+       MOBILE - TWO ROW ANIMATED CAROUSEL
     ========================================= */
 
-    @media (max-width: 380px) {
-        #review-section {
-            padding: 45px 10px;
-        }
-
-        .review-header h2 {
-            font-size: 1.5rem;
-        }
-
-        .review-header h4 {
-            font-size: 13px;
-        }
-
-        .review-label span:first-child {
-            font-size: 14px;
-        }
-
-        .review-line {
-            width: 25px;
+    @media (max-width: 600px) {
+        .scroller {
+            width: 100%;
+            margin: 2px 0;
+            overflow: hidden;
+            position: relative;
         }
 
         .scroller__inner {
-            gap: 10px;
+            display: grid;
+
+            /* Exactly two rows */
+            grid-template-rows: repeat(2, auto);
+
+            /* Fill vertically, then horizontally */
+            grid-auto-flow: column;
+
+            /* Each column contains two review cards */
+            grid-auto-columns: min(80vw, 320px);
+
+            width: max-content;
+            max-width: none;
+
+            flex-wrap: unset;
+            justify-content: flex-start;
+
+            padding: 2.5rem 0 1.2rem;
+            gap: 12px;
+
+            margin: 0;
+
+            /* Keep the infinite animation */
+            animation: scroll var(--_animation-duration, 90s)
+                var(--_animation-direction, forwards) linear infinite;
         }
 
         .review-list {
-            gap: 10px;
+            list-style: none;
+        }
+
+        .review-list li {
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Correct animation distance for the mobile gap */
+        .scroller[data-animated="true"] .scroller__inner {
+            --_scroll-gap-adjustment: 6px;
+        }
+
+        /* Decorative lines */
+        .line-container {
+            width: 100%;
+        }
+
+        .line {
+            height: 3px;
+        }
+
+        .two {
+            width: 85%;
         }
     }
 
     /* =========================================
-       REDUCED MOTION ACCESSIBILITY
-    ========================================= */
+           CAROUSEL PAUSE / PLAY BUTTON
+        ========================================= */
+
+    .carousel-toggle {
+        display: none;
+    }
+
+    @media (max-width: 600px) {
+        .scroller {
+            position: relative;
+        }
+
+        .carousel-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+
+            padding: 8px 13px;
+
+            background: var(--white);
+            color: var(--blue500);
+
+            border: 2px solid var(--blue600);
+            border-radius: 30px;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+            touch-action: manipulation;
+
+            margin-top: 8px;
+        }
+
+        .carousel-toggle:active {
+            transform: scale(0.96);
+        }
+
+        .carousel-toggle .toggle-icon {
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        /* Paused state */
+
+        .scroller[data-paused="true"] .scroller__inner {
+            animation-play-state: paused !important;
+        }
+    }
+
+    /* =========================================
+                           REDUCED MOTION ACCESSIBILITY
+                        ========================================= */
 
     @media (prefers-reduced-motion: reduce) {
         .scroller[data-animated="true"] .scroller__inner {

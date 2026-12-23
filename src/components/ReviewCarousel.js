@@ -1,3 +1,4 @@
+
 const scrollers = document.querySelectorAll(".scroller");
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -6,20 +7,57 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 function addAnimation() {
     scrollers.forEach(scroller => {
-        scroller.setAttribute("data-animated", true);
+        scroller.setAttribute("data-animated", "true");
 
         const scrollerInner = scroller.querySelector(".scroller__inner");
         const scrollerContent = Array.from(scrollerInner.children);
 
         scrollerContent.forEach(item => {
             const duplicatedItem = item.cloneNode(true);
-            duplicatedItem.setAttribute("aria-hidden", true);
+            duplicatedItem.setAttribute("aria-hidden", "true");
             scrollerInner.appendChild(duplicatedItem);
-        })
+        });
+
+        initCarouselControls(scroller);
     });
 
     initReviewCards();
 }
+
+// =========================================
+// MOBILE PAUSE / PLAY CONTROLS
+// =========================================
+
+function initCarouselControls(scroller) {
+    const button = document.querySelector(".carousel-toggle");
+
+    if (!button) return;
+
+    const icon = button.querySelector(".toggle-icon");
+    const text = button.querySelector(".toggle-text");
+
+    button.addEventListener("click", () => {
+        const isPaused = scroller.dataset.paused === "true";
+
+        scroller.dataset.paused = String(!isPaused);
+
+        button.setAttribute("aria-pressed", String(!isPaused));
+
+        button.setAttribute(
+            "aria-label",
+            isPaused ? "Pause Bewertungen" : "Bewertungen fortsetzen"
+        );
+
+        if (icon && text) {
+            icon.textContent = isPaused ? "Ⅱ" : "▶";
+            text.textContent = isPaused ? "Pause" : "Weiter";
+        }
+    });
+}
+
+// =========================================
+// REVIEW CARD EXPANSION
+// =========================================
 
 function initReviewCards() {
     document.querySelectorAll(".review-card").forEach((card) => {
@@ -34,7 +72,6 @@ function initReviewCards() {
         const collapsedHeight = content.clientHeight;
         const fullHeight = content.scrollHeight;
 
-        // Only show button when text overflows
         if (fullHeight <= collapsedHeight + 1) return;
 
         button.style.display = "block";
