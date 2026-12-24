@@ -26,11 +26,9 @@ const reviews = shuffledReviews.slice(0, 10);
             <h3>REVIEWS</h3>
             <span class="review-line"></span>
         </div>
-        <h2>Das sagen meine Kunden</h2>
+        <h2>Ihre Zufriedenheit ist mein Anspruch</h2>
         <span class="review-line"></span>
-        <h4>
-            Hier ist ein Ausschnitt meiner Google-Bewertungen und Feedbacks.
-        </h4>
+        <h4>Hier ist ein Ausschnitt meiner Google-Bewertungen</h4>
     </div>
 
     <div class="line-container">
@@ -478,6 +476,10 @@ const reviews = shuffledReviews.slice(0, 10);
 
         .two {
             width: 85%;
+        }
+
+        .scroller[data-animated="true"] .scroller__inner {
+            --_animation-duration: 60s;
         }
     }
 
