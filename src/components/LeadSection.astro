@@ -54,13 +54,13 @@
                         />
                     </label>
 
-                    <label class="grid-element card" for="Immobilienverkauf">
+                    <label class="grid-element card" for="Versicherungen">
                         <span class="card-text">Versicherungen</span>
                         <input
                             type="radio"
                             id="Immobilienverkauf"
                             name="financeType"
-                            value="Immobilienverkauf"
+                            value="Versicherungen"
                         />
                     </label>
 
@@ -85,6 +85,238 @@
                     </label>
                 </div>
             </div>
+
+            <!-- IMMOBILIENKAUF -->
+
+            <div class="form-step" id="immobilienkauf"></div>
+
+
+            <!-- MODERNISIERUNG -->
+
+            <div class="form-step" id="modernisierung1">
+                <h4>Was wird Modernisiert?</h4>
+
+                <div class="grid-container-two">
+                    <label
+                        class="grid-element card card"
+                        for="Eigentumswohnung"
+                    >
+                        <span class="card-text">Heizung</span>
+                        <input
+                            type="radio"
+                            id="Eigentumswohnung"
+                            name="objectType"
+                            value="Eigentumswohnung"
+                            required
+                        />
+                    </label>
+
+                    <label class="grid-element card" for="Einfamilienhaus">
+                        <span class="card-text">Dach</span>
+                        <input
+                            type="radio"
+                            id="Einfamilienhaus"
+                            name="objectType"
+                            value="Einfamilienhaus"
+                        />
+                    </label>
+
+                    <label class="grid-element card" for="Mehrfamilienhaus">
+                        <span class="card-text">Keller</span>
+                        <input
+                            type="radio"
+                            id="Mehrfamilienhaus"
+                            name="objectType"
+                            value="Mehrfamilienhaus"
+                        />
+                    </label>
+
+                    <label class="grid-element card" for="Geschäftshaus">
+                        <span class="card-text">Sonstiges</span>
+                        <input
+                            type="radio"
+                            id="Geschäftshaus"
+                            name="objectType"
+                            value="Wohn- und Geschäftshaus"
+                        />
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-step" id="modernisierung2">
+                <h4>Wie viel?</h4>
+
+                <div class="input-container">
+                    <div>
+                        <label for="plz">Wie viel?: </label>
+                        <input
+                            type="text"
+                            id="plz"
+                            name="plz"
+                            inputmode="numeric"
+                            minlength="5"
+                            maxlength="5"
+                            required
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- step 9 into step submit -->
+
+
+            <!-- KREDIT ZUR FREIEN VERFÜGUNG -->
+
+            <div class="form-step" id="kreditZurFreienVerfügung1">
+                <h4>Benötigter Betrag?</h4>
+
+                <div class="flex-container">
+                    <div class="grid-container-two">
+                        <label
+                            class="grid-element card"
+                            for="Bestandsimmobilie"
+                        >
+                            <span class="card-text">Autokredit</span>
+                            <input
+                                type="radio"
+                                id="Bestandsimmobilie"
+                                name="objectAge"
+                                value="Bestandsimmobilie"
+                                required
+                            />
+                        </label>
+                        <label class="grid-element card" for="Neubau">
+                            <span class="card-text">Schuldablösung</span>
+                            <input
+                                type="radio"
+                                id="Neubau"
+                                name="objectAge"
+                                value="Neubau / Erstbezug"
+                            />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" id="kreditZurFreienVerfügung2">
+                <h4>Benötigter Betrag?</h4>
+
+                <div class="input-container">
+                    <div>
+                        <label for="plz">Benötigter Betrag?: </label>
+                        <input
+                            type="text"
+                            id="plz"
+                            name="plz"
+                            inputmode="numeric"
+                            minlength="5"
+                            maxlength="5"
+                            required
+                        />
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- VERSICHERUNGEN -->
+
+            <div class="form-step" id="versicherungen">
+                <h4>Was für eine Versicherung?</h4>
+
+                <div class="flex-container">
+                    <div class="grid-container-two">
+                        <label class="grid-element card" for="OnePerson">
+                            <span class="card-text">kostenloser VersicherungsTÜV</span>
+                            <input
+                                type="radio"
+                                id="OnePerson"
+                                name="borrower"
+                                value="1 Person"
+                                required
+                            />
+                        </label>
+                        <label class="grid-element card" for="TwoPerson">
+                            <span class="card-text">Altersvorsorge</span>
+                            <input
+                                type="radio"
+                                id="TwoPerson"
+                                name="borrower"
+                                value="2 Personen"
+                            />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- step 9 into step submit -->
+
+            <!-- NEUBAUVORHABEN -->
+
+            <div class="form-step" id="neubauvorhaben1">
+                <h4>Grundstück vorhanden??</h4>
+
+                <div class="flex-container">
+                    <div class="grid-container-two">
+                        <label
+                            class="grid-element card"
+                            for="Bestandsimmobilie"
+                        >
+                            <span class="card-text">Ja</span>
+                            <input
+                                type="radio"
+                                id="Bestandsimmobilie"
+                                name="objectAge"
+                                value="Bestandsimmobilie"
+                                required
+                            />
+                        </label>
+                        <label class="grid-element card" for="Neubau">
+                            <span class="card-text">Nein</span>
+                            <input
+                                type="radio"
+                                id="Neubau"
+                                name="objectAge"
+                                value="Neubau / Erstbezug"
+                            />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-step" id="neubauvorhaben2">
+                <h4>Baukosten?</h4>
+
+                <div class="input-container">
+                    <div>
+                        <label for="plz">Baukosten circa?: </label>
+                        <input
+                            type="text"
+                            id="plz"
+                            name="plz"
+                            inputmode="numeric"
+                            minlength="5"
+                            maxlength="5"
+                            required
+                        />
+                    </div>
+                </div>
+            </div>
+
+            
+
+
+            <!-- SONSTIGES -->
+
+            <div class="form-step" id="sonstiges">
+                <h4>Was ist ihr sonstiges Vorhaben?</h4>
+
+                <label for="other"></label>
+                <textarea name="other" id="other"></textarea>
+            </div>
+
+            <!-- step 9 into step submit -->
+
+            <!-- ------- -->
 
             <div class="form-step" id="step-2">
                 <!--objectType-->
