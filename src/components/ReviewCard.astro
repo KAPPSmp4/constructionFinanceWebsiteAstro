@@ -12,10 +12,7 @@ const { Content } = await render(review);
 
 <div class="review-card">
     <div class="heading">
-        <img
-            src={`${import.meta.env.BASE_URL}/${review.data.profile_picture}`}
-            alt="profile picture"
-        />
+        <img src=`${review.data.profile_picture}` alt="profile picture" />
 
         <div class="header-info">
             <p class="author">{review.data.author}</p>
@@ -23,34 +20,16 @@ const { Content } = await render(review);
         </div>
 
         <div class="google">
-            <img
-                src={`${import.meta.env.BASE_URL}/icons/google_logo.webp`}
-                alt="google logo"
-            />
+            <img src=`icons/google_logo.webp` alt="google logo" />
         </div>
     </div>
 
     <div class="rating">
-        <img
-            src={`${import.meta.env.BASE_URL}/icons/starShiny.png`}
-            alt="star"
-        />
-        <img
-            src={`${import.meta.env.BASE_URL}/icons/starShiny.png`}
-            alt="star"
-        />
-        <img
-            src={`${import.meta.env.BASE_URL}/icons/starShiny.png`}
-            alt="star"
-        />
-        <img
-            src={`${import.meta.env.BASE_URL}/icons/starShiny.png`}
-            alt="star"
-        />
-        <img
-            src={`${import.meta.env.BASE_URL}/icons/starShiny.png`}
-            alt="star"
-        />
+        <img src=`icons/starShiny.png` alt="star" />
+        <img src=`icons/starShiny.png` alt="star" />
+        <img src=`icons/starShiny.png` alt="star" />
+        <img src=`icons/starShiny.png` alt="star" />
+        <img src=`/icons/starShiny.png` alt="star" />
     </div>
 
     <div class="content-section">
