@@ -97,7 +97,7 @@
                 <!-- IMMOBILIENKAUF -->
 
                 <div class="form-step" id="immobilienkauf">
-                    <div class="form-step" id="step-2">
+                    <div class="form-step" id="immobilienkauf1">
                         <!--objectType-->
                         <h4>Um welche Art von Immobilie handelt es sich?</h4>
 
@@ -159,7 +159,7 @@
                         </div>
                     </div>
 
-                    <div class="form-step" id="step-3">
+                    <div class="form-step" id="immobilienkauf2">
                         <!--objectAge-->
                         <h4>Wie alt ist die Immobilie?</h4>
 
@@ -195,7 +195,7 @@
                         </div>
                     </div>
 
-                    <div class="form-step" id="step-4">
+                    <div class="form-step" id="immobilienkauf3">
                         <!--useCase-->
                         <h4>Wie möchten Sie die Immobilie nutzen?</h4>
 
@@ -230,7 +230,7 @@
                         </div>
                     </div>
 
-                    <div class="form-step" id="step-5">
+                    <div class="form-step" id="immobilienkauf4">
                         <!--plz-->
                         <h4>Wo befindet sich die Immobilie?</h4>
 
@@ -250,7 +250,7 @@
                         </div>
                     </div>
 
-                    <div class="form-step" id="step-6">
+                    <div class="form-step" id="immobilienkauf5">
                         <!--property, livingArea-->
                         <h4>Wie groß ist die Immobilie?</h4>
 
@@ -282,7 +282,7 @@
                         </div>
                     </div>
 
-                    <div class="form-step" id="step-7">
+                    <div class="form-step" id="immobilienkauf6">
                         <!--status-->
                         <h4>
                             Wie weit ist Ihr Vorhaben bereits fortgeschritten?
@@ -347,7 +347,7 @@
                         </div>
                     </div>
 
-                    <div class="form-step" id="step-8">
+                    <div class="form-step" id="immobilienkauf7">
                         <!--borrower-->
                         <h4>
                             Wie viele Personen möchten die Finanzierung
@@ -388,175 +388,333 @@
 
                 <!-- NEUBAUVORHABEN -->
 
-                <div class="form-step" id="neubauvorhaben1">
-                    <h4>Grundstück vorhanden??</h4>
+                <div class="neubauvorhaben">
+                    <div class="form-step" id="neubauvorhaben1">
+                        <h4>Grundstück vorhanden??</h4>
+                        <div class="flex-container">
+                            <div class="grid-container-two">
+                                <label
+                                    class="grid-element card"
+                                    for="grundstueckJa"
+                                >
+                                    <span class="card-text">Ja</span>
+                                    <input
+                                        type="radio"
+                                        id="grundstueckJa"
+                                        name="landAvailable"
+                                        value="Ja"
+                                        required
+                                    />
+                                </label>
 
-                    <div class="flex-container">
-                        <div class="grid-container-two">
-                            <label
-                                class="grid-element card"
-                                for="Bestandsimmobilie"
-                            >
-                                <span class="card-text">Ja</span>
+                                <label
+                                    class="grid-element card"
+                                    for="grundstueckNein"
+                                >
+                                    <span class="card-text">Nein</span>
+                                    <input
+                                        type="radio"
+                                        id="grundstueckNein"
+                                        name="landAvailable"
+                                        value="Nein"
+                                    />
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-step" id="neubauvorhaben2">
+                        <h4>Baukosten?</h4>
+                        <div class="input-container">
+                            <div>
+                                <label for="buildCost">
+                                    Baukosten circa (€):
+                                </label>
                                 <input
-                                    type="radio"
-                                    id="Bestandsimmobilie"
-                                    name="objectAge"
-                                    value="Bestandsimmobilie"
+                                    type="number"
+                                    id="buildCost"
+                                    name="buildCost"
+                                    min="0"
+                                    step="any"
+                                    inputmode="decimal"
                                     required
                                 />
-                            </label>
-                            <label class="grid-element card" for="Neubau">
-                                <span class="card-text">Nein</span>
-                                <input
-                                    type="radio"
-                                    id="Neubau"
-                                    name="objectAge"
-                                    value="Neubau / Erstbezug"
-                                />
-                            </label>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="form-step" id="neubauvorhaben2">
-                    <h4>Baukosten?</h4>
+                <!-- IMMOBILIENVERKAUF -->
 
-                    <div class="input-container">
-                        <div>
-                            <label for="plz">Baukosten circa?: </label>
-                            <input
-                                type="text"
-                                id="plz"
-                                name="plz"
-                                inputmode="numeric"
-                                minlength="5"
-                                maxlength="5"
-                                required
-                            />
+                <div class="form-step" id="immobilienverkauf">
+                    <div class="form-step" id="immobilienverkauf1">
+                        <!--objectType-->
+                        <h4>Um welche Art von Immobilie handelt es sich?</h4>
+
+                        <div class="grid-container-two">
+                            <label
+                                class="grid-element card card"
+                                for="aEigentumswohnung"
+                            >
+                                <span class="card-text">Eigentumswohnung</span>
+                                <input
+                                    type="radio"
+                                    id="aEigentumswohnung"
+                                    name="objectType"
+                                    value="aEigentumswohnung"
+                                    required
+                                />
+                            </label>
+
+                            <label
+                                class="grid-element card"
+                                for="Einfamilienhaus"
+                            >
+                                <span class="card-text">Einfamilienhaus</span>
+                                <input
+                                    type="radio"
+                                    id="Einfamilienhaus"
+                                    name="objectType"
+                                    value="Einfamilienhaus"
+                                />
+                            </label>
+
+                            <label
+                                class="grid-element card"
+                                for="Mehrfamilienhaus"
+                            >
+                                <span class="card-text">Mehrfamilienhaus</span>
+                                <input
+                                    type="radio"
+                                    id="Mehrfamilienhaus"
+                                    name="objectType"
+                                    value="Mehrfamilienhaus"
+                                />
+                            </label>
+
+                            <label
+                                class="grid-element card"
+                                for="Geschäftshaus"
+                            >
+                                <span class="card-text">
+                                    Wohn- und Geschäftshaus
+                                </span>
+                                <input
+                                    type="radio"
+                                    id="Geschäftshaus"
+                                    name="objectType"
+                                    value="Wohn- und Geschäftshaus"
+                                />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="immobilienverkauf2">
+                        <h4>Wo befindet sich die Immobilie?</h4>
+
+                        <div class="input-container">
+                            <div>
+                                <label for="plz">PLZ des Objekts: </label>
+                                <input
+                                    type="text"
+                                    id="plz"
+                                    name="plz"
+                                    inputmode="numeric"
+                                    minlength="5"
+                                    maxlength="5"
+                                    required
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="immobilienverkauf3">
+                        <h4>Wann planen Sie die Immobilie zu verkaufen?</h4>
+
+                        <div class="input-container">
+                            <div>
+                                <label for="saleTimeline">
+                                    Verkaufsspanne (in Monaten)
+                                </label>
+                                <input
+                                    type="number"
+                                    id="saleTimeline"
+                                    name="saleTimeline"
+                                    min="1"
+                                    step="1"
+                                    required
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" id="immobilienverkauf4">
+                        <!--borrower-->
+                        <h4>Kostenlose Immobilienbewertung beauftragen?</h4>
+
+                        <div class="flex-container">
+                            <div class="grid-container-two">
+                                <label
+                                    class="grid-element card"
+                                    for="valuationYes"
+                                >
+                                    <span class="card-text">Ja</span>
+                                    <input
+                                        type="radio"
+                                        id="valuationYes"
+                                        name="valuation"
+                                        value="Ja"
+                                        required
+                                    />
+                                </label>
+
+                                <label
+                                    class="grid-element card"
+                                    for="valuationNo"
+                                >
+                                    <span class="card-text">Nein</span>
+                                    <input
+                                        type="radio"
+                                        id="valuationNo"
+                                        name="valuation"
+                                        value="Nein"
+                                    />
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- MODERNISIERUNG -->
 
-                <div class="form-step" id="modernisierung1">
-                    <h4>Was wird Modernisiert?</h4>
-
-                    <div class="grid-container-two">
-                        <label
-                            class="grid-element card card"
-                            for="Eigentumswohnung"
-                        >
-                            <span class="card-text">Heizung</span>
-                            <input
-                                type="radio"
-                                id="Eigentumswohnung"
-                                name="objectType"
-                                value="Eigentumswohnung"
-                                required
-                            />
-                        </label>
-
-                        <label class="grid-element card" for="Einfamilienhaus">
-                            <span class="card-text">Dach</span>
-                            <input
-                                type="radio"
-                                id="Einfamilienhaus"
-                                name="objectType"
-                                value="Einfamilienhaus"
-                            />
-                        </label>
-
-                        <label class="grid-element card" for="Mehrfamilienhaus">
-                            <span class="card-text">Keller</span>
-                            <input
-                                type="radio"
-                                id="Mehrfamilienhaus"
-                                name="objectType"
-                                value="Mehrfamilienhaus"
-                            />
-                        </label>
-
-                        <label class="grid-element card" for="Geschäftshaus">
-                            <span class="card-text">Sonstiges</span>
-                            <input
-                                type="radio"
-                                id="Geschäftshaus"
-                                name="objectType"
-                                value="Wohn- und Geschäftshaus"
-                            />
-                        </label>
+                <div class="modernisierung">
+                    <div class="form-step" id="modernisierung1">
+                        <h4>Was wird Modernisiert?</h4>
+                        <div class="grid-container-two">
+                            <label class="grid-element card card" for="Heizung">
+                                <span class="card-text">Heizung</span>
+                                <input
+                                    type="radio"
+                                    id="Heizung"
+                                    name="objectType"
+                                    value="Heizung"
+                                    required
+                                />
+                            </label>
+                            <label class="grid-element card" for="Dach">
+                                <span class="card-text">Dach</span>
+                                <input
+                                    type="radio"
+                                    id="Dach"
+                                    name="objectType"
+                                    value="Dach"
+                                />
+                            </label>
+                            <label class="grid-element card" for="Keller">
+                                <span class="card-text">Keller</span>
+                                <input
+                                    type="radio"
+                                    id="Keller"
+                                    name="objectType"
+                                    value="Keller"
+                                />
+                            </label>
+                            <label class="grid-element card" for="Sonstiges">
+                                <span class="card-text">Sonstiges</span>
+                                <input
+                                    type="radio"
+                                    id="Sonstiges"
+                                    name="objectType"
+                                    value="Sonstiges"
+                                />
+                            </label>
+                        </div>
                     </div>
-                </div>
-
-                <div class="form-step" id="modernisierung2">
-                    <h4>Wie viel?</h4>
-
-                    <div class="input-container">
-                        <div>
-                            <label for="plz">Wie viel?: </label>
-                            <input
-                                type="text"
-                                id="plz"
-                                name="plz"
-                                inputmode="numeric"
-                                minlength="5"
-                                maxlength="5"
-                                required
-                            />
+                    <div class="form-step" id="modernisierung2">
+                        <h4>Wie viel Kapital wird benötigt?</h4>
+                        <div class="input-container">
+                            <div>
+                                <label for="modernizationAmount">
+                                    Benötigter Betrag (€):
+                                </label>
+                                <input
+                                    type="number"
+                                    id="modernizationAmount"
+                                    name="modernizationAmount"
+                                    min="0"
+                                    step="any"
+                                    required
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- KREDIT ZUR FREIEN VERFÜGUNG -->
 
-                <div class="form-step" id="kreditZurFreienVerfügung1">
-                    <h4>Benötigter Betrag?</h4>
-
-                    <div class="flex-container">
-                        <div class="grid-container-two">
-                            <label
-                                class="grid-element card"
-                                for="Bestandsimmobilie"
-                            >
-                                <span class="card-text">Autokredit</span>
-                                <input
-                                    type="radio"
-                                    id="Bestandsimmobilie"
-                                    name="objectAge"
-                                    value="Bestandsimmobilie"
-                                    required
-                                />
-                            </label>
-                            <label class="grid-element card" for="Neubau">
-                                <span class="card-text">Schuldablösung</span>
-                                <input
-                                    type="radio"
-                                    id="Neubau"
-                                    name="objectAge"
-                                    value="Neubau / Erstbezug"
-                                />
-                            </label>
+                <div class="kreditZurFreienVerfügung">
+                    <div class="form-step" id="kreditZurFreienVerfügung1">
+                        <h4>Was wird benötigt?</h4>
+                        <div class="flex-container">
+                            <div class="grid-container-two">
+                                <label
+                                    class="grid-element card"
+                                    for="Autokredit"
+                                >
+                                    <span class="card-text">Autokredit</span>
+                                    <input
+                                        type="radio"
+                                        id="Autokredit"
+                                        name="objectAge"
+                                        value="Autokredit"
+                                        required
+                                    />
+                                </label>
+                                <label
+                                    class="grid-element card"
+                                    for="Schuldablösung"
+                                >
+                                    <span class="card-text">
+                                        Schuldablösung
+                                    </span>
+                                    <input
+                                        type="radio"
+                                        id="Schuldablösung"
+                                        name="objectAge"
+                                        value="Schuldablösung"
+                                    />
+                                </label>
+                                <label
+                                    class="grid-element card"
+                                    for="FreiverfügbaresKapital"
+                                >
+                                    <span class="card-text">
+                                        Freiverfügbares Kapital
+                                    </span>
+                                    <input
+                                        type="radio"
+                                        id="FreiverfügbaresKapital"
+                                        name="objectAge"
+                                        value="Freiverfügbares Kapital"
+                                    />
+                                </label>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="form-step" id="kreditZurFreienVerfügung2">
-                    <h4>Benötigter Betrag?</h4>
-
-                    <div class="input-container">
-                        <div>
-                            <label for="plz">Benötigter Betrag?: </label>
-                            <input
-                                type="text"
-                                id="plz"
-                                name="plz"
-                                inputmode="numeric"
-                                minlength="5"
-                                maxlength="5"
-                                required
-                            />
+                    <div class="form-step" id="kreditZurFreienVerfügung2">
+                        <h4>Benötigtes Kapital?</h4>
+                        <div class="input-container">
+                            <div>
+                                <label for="plz">Benötigter Betrag?: </label>
+                                <input
+                                    type="text"
+                                    id="plz"
+                                    name="plz"
+                                    inputmode="numeric"
+                                    minlength="5"
+                                    maxlength="5"
+                                    required
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>

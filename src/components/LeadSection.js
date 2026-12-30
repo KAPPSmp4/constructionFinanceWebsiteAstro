@@ -6,16 +6,15 @@ const form = document.querySelector("#lead-form");
 const progress = document.querySelector(".progress");
 const nextButton = document.querySelector("#next-button");
 const returnButton = document.querySelector("#return-button");
-
-const allSteps = [...document.querySelectorAll(".form-step")];
+const submitButton = form.querySelector("#step-submit button[type='submit']");
 
 let formIndex = 0;
 let currentRoute = [{ id: "step-1" }];
 let params = {};
+
 let isSending = false;
 let isConfirmed = false;
-
-let selectedService;
+let selectedService = null;
 
 
 // --------------------------------------------------
@@ -34,33 +33,34 @@ const serviceRoutes = {
     ],
 
     "Neubauvorhaben": [
-        { id: "neubauvorhaben1", parent: "neubauvorhaben" },
-        { id: "neubauvorhaben2", parent: "neubauvorhaben" }
+        { id: "neubauvorhaben1" },
+        { id: "neubauvorhaben2" }
     ],
 
     "Immobilienverkauf": [
-        { id: "step-2", parent: "immobilienverkauf" },
-        { id: "step-3", parent: "immobilienverkauf" },
-        { id: "step-4", parent: "immobilienverkauf" },
-        { id: "step-5", parent: "immobilienverkauf" },
-        { id: "step-6", parent: "immobilienverkauf" },
-        { id: "step-7", parent: "immobilienverkauf" },
-        { id: "step-8", parent: "immobilienverkauf" }
+        { id: "immobilienverkauf1", parent: "immobilienverkauf" },
+        { id: "immobilienverkauf2", parent: "immobilienverkauf" },
+        { id: "immobilienverkauf3", parent: "immobilienverkauf" },
+        { id: "immobilienverkauf4", parent: "immobilienverkauf" }
     ],
 
     "Modernisierung": [
-        { id: "modernisierung1", parent: "modernisierung" },
-        { id: "modernisierung2", parent: "modernisierung" }
+        { id: "modernisierung1" },
+        { id: "modernisierung2" }
     ],
 
     "Kredit zur freien Verfügung": [
-        { id: "kreditZurFreienVerfügung1", parent: "kreditZurFreienVerfügung" },
-        { id: "kreditZurFreienVerfügung2", parent: "kreditZurFreienVerfügung" }
+        { id: "kreditZurFreienVerfügung1" },
+        { id: "kreditZurFreienVerfügung2" }
     ],
 
     "Versicherungen": [
         { id: "versicherungen" }
     ],
+
+    "Sonstiges": [
+        { id: "sonstiges" }
+    ]
 };
 
 
@@ -69,9 +69,17 @@ const serviceRoutes = {
 // --------------------------------------------------
 
 function initializeForm() {
+
+    // Store the original required state of every field.
+    // This must happen before changing any required attributes.
+
+    form.querySelectorAll("input, select, textarea").forEach(field => {
+        field.dataset.originalRequired = field.required
+            ? "true"
+            : "false";
+    });
+
     showStep(currentRoute[0]);
-    updateContinueButton();
-    updateProgressBar();
 }
 
 initializeForm();
@@ -83,52 +91,138 @@ initializeForm();
 
 function showStep(step) {
 
-    allSteps.forEach(element => {
+    form.querySelectorAll(".form-step").forEach(element => {
         element.classList.remove("active");
     });
 
-    // Activate parent wrapper if the step is nested
+    // Activate parent wrapper if necessary.
     if (step.parent) {
         document.getElementById(step.parent)?.classList.add("active");
     }
 
-    document.getElementById(step.id)?.classList.add("active");
+    const activeStep = document.getElementById(step.id);
 
-    updateContinueButton();
-    updateProgressBar();
+    if (!activeStep) {
+        console.error("Form step not found:", step.id);
+        return;
+    }
 
-    // Update summary when entering the review screen
+    activeStep.classList.add("active");
+
+    updateRequiredFields();
+
     if (step.id === "step-submit") {
         updateParameters();
     }
 
-    updateRequiredFields();
+    updateContinueButton();
+    updateProgressBar();
 }
 
+
+// --------------------------------------------------
+// REQUIRED FIELD MANAGEMENT
+// --------------------------------------------------
+
+function updateRequiredFields() {
+
+    const currentStepId = currentRoute[formIndex]?.id;
+
+    form.querySelectorAll("input, select, textarea").forEach(field => {
+
+        const originalRequired =
+            field.dataset.originalRequired === "true";
+
+        // Only fields directly belonging to the current step
+        // should be required.
+
+        const fieldStep = field.closest(".form-step");
+
+        const belongsToCurrentStep =
+            fieldStep?.id === currentStepId;
+
+        field.required =
+            originalRequired && belongsToCurrentStep;
+    });
+}
+
+
+// --------------------------------------------------
+// VALIDATION
+// --------------------------------------------------
+
+function validateStep(stepElement) {
+
+    if (!stepElement) return false;
+
+    const fields = stepElement.querySelectorAll(
+        "input, select, textarea"
+    );
+
+    return [...fields].every(field => field.checkValidity());
+}
+
+
+function updateContinueButton() {
+
+    const currentStep = document.getElementById(
+        currentRoute[formIndex]?.id
+    );
+
+    if (!currentStep) return;
+
+    const isFirstStep = currentStep.id === "step-1";
+    const isSubmitStep = currentStep.id === "step-submit";
+
+    const isValid = validateStep(currentStep);
+
+    nextButton.disabled = !isValid || isSending || isConfirmed;
+
+    returnButton.disabled = isFirstStep || isSending || isConfirmed;
+
+    nextButton.style.display =
+        isSubmitStep || isConfirmed ? "none" : "inline";
+
+    returnButton.style.display =
+        isFirstStep || isConfirmed ? "none" : "inline";
+
+    if (submitButton) {
+        submitButton.disabled = isSending || isConfirmed;
+    }
+}
+
+
+// --------------------------------------------------
+// CONTINUE
+// --------------------------------------------------
 
 function formContinue() {
 
     if (isConfirmed || isSending) return;
 
-    const activeStep = document.getElementById(
+    const currentStep = document.getElementById(
         currentRoute[formIndex].id
     );
 
-    if (!validateStep(activeStep)) {
-        activeStep.reportValidity();
+    if (!currentStep || !validateStep(currentStep)) {
+
+        currentStep?.reportValidity();
+
+        updateContinueButton();
+
         return;
     }
 
-    // Determine the route after the initial service selection
-    if (currentRoute[formIndex].id === "step-1") {
+    // Determine the service route after the first step.
 
-        selectedService = document.querySelector(
+    if (currentStep.id === "step-1") {
+
+        selectedService = form.querySelector(
             "input[name='financeType']:checked"
         )?.value;
 
-        console.log(selectedService);
-
         if (!selectedService || !serviceRoutes[selectedService]) {
+            currentStep.reportValidity();
             return;
         }
 
@@ -141,85 +235,25 @@ function formContinue() {
     }
 
     if (formIndex < currentRoute.length - 1) {
+
         formIndex++;
+
         showStep(currentRoute[formIndex]);
     }
 }
 
 
+// --------------------------------------------------
+// RETURN
+// --------------------------------------------------
+
 function formReturn() {
 
-    if (isConfirmed || formIndex <= 0) return;
+    if (isConfirmed || isSending || formIndex <= 0) return;
 
     formIndex--;
 
     showStep(currentRoute[formIndex]);
-}
-
-
-// --------------------------------------------------
-// VALIDATION
-// --------------------------------------------------
-
-function validateStep(stepElement) {
-
-    if (!stepElement) return false;
-
-    const inputs = stepElement.querySelectorAll(
-        "input, select, textarea"
-    );
-
-    return [...inputs].every(input => input.checkValidity());
-}
-
-function updateRequiredFields() {
-    const allRequiredFields = form.querySelectorAll(
-        "input[required], select[required], textarea[required], " +
-        "input[data-original-required], select[data-original-required], " +
-        "textarea[data-original-required]"
-    );
-
-    allRequiredFields.forEach(field => {
-        // Remember which fields were originally required
-        if (!field.hasAttribute("data-original-required")) {
-            field.setAttribute("data-original-required", "true");
-        }
-
-        // Check whether the field belongs to the currently active step
-        const activeStep = field.closest(".form-step.active");
-
-        field.required = Boolean(activeStep);
-    });
-}
-
-
-// --------------------------------------------------
-// BUTTON MANAGEMENT
-// --------------------------------------------------
-
-function updateContinueButton() {
-
-    const activeStep = document.getElementById(
-        currentRoute[formIndex]?.id
-    );
-
-    if (!activeStep) return;
-
-    const isFirstStep = activeStep.id === "step-1";
-    const isSubmitStep = activeStep.id === "step-submit";
-
-    const isValid = validateStep(activeStep);
-
-    nextButton.disabled = !isValid || isSending;
-    nextButton.style.display = isSubmitStep ? "none" : "inline";
-
-    returnButton.disabled = isFirstStep;
-    returnButton.style.display = isFirstStep ? "none" : "inline";
-
-    if (isConfirmed) {
-        nextButton.style.display = "none";
-        returnButton.style.display = "none";
-    }
 }
 
 
@@ -246,7 +280,7 @@ function updateProgressBar() {
 
 
 // --------------------------------------------------
-// COLLECT SERVICE-SPECIFIC ANSWERS
+// COLLECT SERVICE ANSWERS
 // --------------------------------------------------
 
 function getServiceAnswers() {
@@ -267,21 +301,19 @@ function getServiceAnswers() {
 
         if (!element) return;
 
-        const fields = element.querySelectorAll(
+        element.querySelectorAll(
             "input, select, textarea"
-        );
+        ).forEach(field => {
 
-        fields.forEach(field => {
-
-            if (field.type === "radio" && !field.checked) {
+            if (
+                (field.type === "radio" ||
+                    field.type === "checkbox") &&
+                !field.checked
+            ) {
                 return;
             }
 
-            if (field.type === "checkbox" && !field.checked) {
-                return;
-            }
-
-            const value = field.value.trim();
+            const value = String(field.value ?? "").trim();
 
             if (!value) return;
 
@@ -291,18 +323,14 @@ function getServiceAnswers() {
                 ?.querySelector(".card-text");
 
             if (cardText) {
+
                 label = cardText.textContent.trim();
+
             } else {
-                const associatedLabel = field.closest("div")
-                    ?.querySelector(`label[for="${field.id}"]`);
 
-                label = associatedLabel?.textContent.trim()
-                    || field.name
-                    || field.id;
-            }
-
-            if (field.tagName === "SELECT") {
-                label = label || field.name;
+                label = form.querySelector(
+                    `label[for="${CSS.escape(field.id)}"]`
+                )?.textContent.trim() || field.name || field.id;
             }
 
             answers.push(`${label}: ${value}`);
@@ -314,7 +342,7 @@ function getServiceAnswers() {
 
 
 // --------------------------------------------------
-// COLLECT COMMON FORM VALUES
+// COMMON VALUES
 // --------------------------------------------------
 
 function getCommonValue(id) {
@@ -323,13 +351,17 @@ function getCommonValue(id) {
         `#step-9 #${id}`
     );
 
-    return field?.value || "";
+    return field?.value.trim() || "";
 }
 
 
+// --------------------------------------------------
+// SERVICE VALUES
+// --------------------------------------------------
+
 function getServiceValue(name) {
 
-    const routeFields = [];
+    const values = [];
 
     currentRoute.forEach(step => {
 
@@ -345,11 +377,9 @@ function getServiceValue(name) {
 
         if (!element) return;
 
-        const fields = element.querySelectorAll(
-            `[name="${name}"]`
-        );
-
-        fields.forEach(field => {
+        element.querySelectorAll(
+            `[name="${CSS.escape(name)}"]`
+        ).forEach(field => {
 
             if (
                 (field.type === "radio" ||
@@ -359,13 +389,13 @@ function getServiceValue(name) {
                 return;
             }
 
-            if (field.value.trim()) {
-                routeFields.push(field.value.trim());
-            }
+            const value = String(field.value ?? "").trim();
+
+            if (value) values.push(value);
         });
     });
 
-    return routeFields[0] || "";
+    return values[0] || "";
 }
 
 
@@ -378,29 +408,19 @@ function updateParameters() {
     params = {
 
         // Personal information
+
         firstName: getCommonValue("firstName"),
         lastName: getCommonValue("lastName"),
         phone: getCommonValue("phone"),
         email: getCommonValue("email"),
 
         // Selected service
-        financeType: document.querySelector(
+
+        financeType: form.querySelector(
             "input[name='financeType']:checked"
         )?.value || "",
 
         // Service-specific information
-
-        // Immobilienkauf
-
-        // Modernisierung
-
-        // Kredit zur freien Verfügung
-
-        // Versicherungen
-
-        // Neubauvorhaben
-
-        // Sonstiges
 
         objectType: getServiceValue("objectType"),
         objectAge: getServiceValue("objectAge"),
@@ -411,7 +431,21 @@ function updateParameters() {
         status: getServiceValue("status"),
         borrower: getServiceValue("borrower"),
 
-        // All additional answers in one field
+        // Additional service information
+
+        landAvailable: getServiceValue("landAvailable"),
+        buildCost: getServiceValue("buildCost"),
+        saleTimeline: getServiceValue("saleTimeline"),
+        valuation: getServiceValue("valuation"),
+        modernizationScope: getServiceValue("modernizationScope"),
+        modernizationAmount: getServiceValue("modernizationAmount"),
+        creditPurpose: getServiceValue("creditPurpose"),
+        creditAmount: getServiceValue("creditAmount"),
+        insuranceType: getServiceValue("insuranceType"),
+        other: getServiceValue("other"),
+
+        // All service answers
+
         serviceAnswers: getServiceAnswers()
     };
 
@@ -442,6 +476,7 @@ function displayFormData(data) {
     display("displayPhone", data.phone);
     display("displayEmail", data.email);
     display("displayFinanceType", data.financeType);
+
     display("displayObjectType", data.objectType);
     display("displayObjectAge", data.objectAge);
     display("displayUseCase", data.useCase);
@@ -457,18 +492,28 @@ function displayFormData(data) {
 // EMAILJS
 // --------------------------------------------------
 
-function sendMessage() {
+async function sendMessage() {
 
-    if (isSending) return;
+    if (isSending || isConfirmed) return;
+
+    const currentStep = document.getElementById("step-submit");
+
+    if (!currentStep || !validateStep(currentStep)) {
+        currentStep?.reportValidity();
+        return;
+    }
 
     isSending = true;
+
     updateContinueButton();
 
     updateParameters();
 
     try {
 
-        emailjs.send(
+        // IMPORTANT: Wait for EmailJS to finish.
+
+        await emailjs.send(
             serviceID,
             templateID,
             params
@@ -493,6 +538,7 @@ function sendMessage() {
     } finally {
 
         isSending = false;
+
         updateContinueButton();
     }
 }
@@ -502,24 +548,30 @@ function sendMessage() {
 // EVENT LISTENERS
 // --------------------------------------------------
 
-// Next button
 nextButton.addEventListener("click", formContinue);
 
-// Return button
 returnButton.addEventListener("click", formReturn);
 
 
-// Validate whenever an input changes
+// Update validation whenever a field changes.
+
 form.addEventListener("input", updateContinueButton);
+
 form.addEventListener("change", updateContinueButton);
 
 
-// Submit form
-form.addEventListener("submit", event => {
+// Submit form.
+
+form.addEventListener("submit", async event => {
 
     event.preventDefault();
 
-    if (document.getElementById("step-submit").classList.contains("active")) {
-        sendMessage();
+    if (isSending || isConfirmed) return;
+
+    if (
+        document.getElementById("step-submit")
+            .classList.contains("active")
+    ) {
+        await sendMessage();
     }
 });
