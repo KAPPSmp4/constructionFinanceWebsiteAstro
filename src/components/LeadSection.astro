@@ -856,21 +856,21 @@
                             Wohnfläche:
                             <span id="displayKaufLivingArea"></span>
                         </p>
-                        <p class="hidden info-kauf">
+                        <p class="hidden info-kauf no-line1">
                             Status der Immobilie:
                             <span id="displayKaufStatus"></span>
                         </p>
-                        <p class="hidden info-kauf">
+                        <p class="hidden info-kauf no-line">
                             Anzahl Darlehensnehmer:
                             <span id="displayKaufBorrower"></span>
                         </p>
 
                         <!-- neubau -->
-                        <p class="hidden info-neubau">
+                        <p class="hidden info-neubau no-line1">
                             Grundstück vorhanden:
                             <span id="displayNeubauAvailable"></span>
                         </p>
-                        <p class="hidden info-neubau">
+                        <p class="hidden info-neubau no-line">
                             Baukosten circa:
                             <span id="displayNeubauCost"></span>
                         </p>
@@ -884,37 +884,37 @@
                             Wo:
                             <span id="displayVerkaufPlz"></span>
                         </p>
-                        <p class="hidden info-verkauf">
+                        <p class="hidden info-verkauf no-line1">
                             Wann:
                             <span id="displayVerkaufWhen"></span>
                         </p>
-                        <p class="hidden info-verkauf">
+                        <p class="hidden info-verkauf no-line">
                             Immobilienbewertung:
                             <span id="displayVerkaufEvaluation"></span>
                         </p>
 
                         <!-- modernisierung -->
-                        <p class="hidden info-modern">
+                        <p class="hidden info-modern no-line1">
                             Was wird Modernisiert:
                             <span id="displayModernType"></span>
                         </p>
-                        <p class="hidden info-modern">
+                        <p class="hidden info-modern no-line">
                             Benötigtes Kapital:
                             <span id="displayModernCost"></span>
                         </p>
 
                         <!-- Kredit -->
-                        <p class="hidden info-credit">
+                        <p class="hidden info-credit no-line1">
                             Was für ein Kredit:
                             <span id="displayCreditType"></span>
                         </p>
-                        <p class="hidden info-credit">
+                        <p class="hidden info-credit no-line">
                             Benötigtes Kapital:
                             <span id="displayCreditCost"></span>
                         </p>
 
                         <!-- Versicherungen -->
-                        <p class="hidden info-ins">
+                        <p class="hidden info-ins no-line">
                             Was für eine Versicherung:
                             <span id="displayInsurranceType"></span>
                         </p>
@@ -1328,7 +1328,11 @@
         overflow-wrap: anywhere;
     }
 
-    #step-submit .info-container p:nth-last-child(-n + 2) {
+    #step-submit .info-container .no-line1 {
+        border-bottom: none;
+    }
+
+    #step-submit .info-container .no-line {
         border-bottom: none;
     }
 
@@ -1506,12 +1510,8 @@
             border-bottom: 1px solid #eeeeee;
         }
 
-        #step-submit .info-container p:nth-last-child(-n + 2) {
+        #step-submit .info-container .no-line1 {
             border-bottom: 1px solid #eeeeee;
-        }
-
-        #step-submit .info-container p:last-child {
-            border-bottom: none;
         }
 
         #step-submit .info-container span {
@@ -1605,38 +1605,6 @@
         text-decoration: none;
         color: var(--red500);
         font-weight: 600;
-    }
-
-    #lead-section textarea {
-        width: 100%;
-        max-width: 500px;
-        min-height: 160px;
-        padding: 16px;
-
-        background: #ffffff;
-        border: 1.5px solid #dedede;
-        border-radius: 9px;
-
-        font-size: 16px;
-        font-family: inherit;
-        color: #222222;
-
-        outline: none;
-        box-sizing: border-box;
-        resize: vertical;
-
-        transition:
-            border-color 0.2s ease,
-            box-shadow 0.2s ease;
-    }
-
-    #lead-section textarea:focus {
-        border-color: #28699e;
-        box-shadow: 0 0 0 3px rgba(40, 105, 158, 0.12);
-    }
-
-    #lead-section textarea::placeholder {
-        color: #aaaaaa;
     }
 </style>
 
