@@ -23,13 +23,13 @@ let selectedService = null;
 
 const serviceRoutes = {
     "Immobilienkauf": [
-        { id: "step-2", parent: "immobilienkauf" },
-        { id: "step-3", parent: "immobilienkauf" },
-        { id: "step-4", parent: "immobilienkauf" },
-        { id: "step-5", parent: "immobilienkauf" },
-        { id: "step-6", parent: "immobilienkauf" },
-        { id: "step-7", parent: "immobilienkauf" },
-        { id: "step-8", parent: "immobilienkauf" }
+        { id: "immobilienkauf1", parent: "immobilienkauf" },
+        { id: "immobilienkauf2", parent: "immobilienkauf" },
+        { id: "immobilienkauf3", parent: "immobilienkauf" },
+        { id: "immobilienkauf4", parent: "immobilienkauf" },
+        { id: "immobilienkauf5", parent: "immobilienkauf" },
+        { id: "immobilienkauf6", parent: "immobilienkauf" },
+        { id: "immobilienkauf7", parent: "immobilienkauf" }
     ],
 
     "Neubauvorhaben": [
@@ -420,29 +420,38 @@ function updateParameters() {
             "input[name='financeType']:checked"
         )?.value || "",
 
-        // Service-specific information
+        // Immobilienkauf
 
-        objectType: getServiceValue("objectType"),
-        objectAge: getServiceValue("objectAge"),
-        useCase: getServiceValue("useCase"),
-        plz: getServiceValue("plz"),
-        property: getServiceValue("property"),
-        livingArea: getServiceValue("livingArea"),
-        status: getServiceValue("status"),
-        borrower: getServiceValue("borrower"),
+        kaufObjectType: getServiceValue("kaufObjectType"),
+        kaufObjectAge: getServiceValue("kaufObjectAge"),
+        kaufUseCase: getServiceValue("kaufUseCase"),
+        kaufPlz: getServiceValue("kaufPlz"),
+        kaufProperty: getServiceValue("kaufProperty"),
+        kaufLivingArea: getServiceValue("kaufLivingArea"),
+        kaufStatus: getServiceValue("kaufStatus"),
+        kaufBorrower: getServiceValue("kaufBorrower"),
 
-        // Additional service information
+        // Naubauvorhaben
+        neubauAvailable: getServiceValue("neubauAvailable"),
+        neubauCost: getServiceValue("neubauCost"),
 
-        landAvailable: getServiceValue("landAvailable"),
-        buildCost: getServiceValue("buildCost"),
-        saleTimeline: getServiceValue("saleTimeline"),
-        valuation: getServiceValue("valuation"),
-        modernizationScope: getServiceValue("modernizationScope"),
-        modernizationAmount: getServiceValue("modernizationAmount"),
-        creditPurpose: getServiceValue("creditPurpose"),
-        creditAmount: getServiceValue("creditAmount"),
-        insuranceType: getServiceValue("insuranceType"),
-        other: getServiceValue("other"),
+        // Immobilienverkauf
+        verkaufObjectType: getServiceValue("verkaufObjectType"),
+        verkaufPlz: getServiceValue("verkaufPlz"),
+        verkaufWhen: getServiceValue("verkaufWhen"),
+        verkaufEvaluation: getServiceValue("verkaufEvaluation"),
+
+        // Modernisierung
+        modernType: getServiceValue("modernType"),
+        modernCost: getServiceValue("modernCost"),
+
+        // Kredit zur freien Verfügung
+        creditType: getServiceValue("creditType"),
+        creditCost: getServiceValue("creditCost"),
+
+        // Versicherungen
+        insurranceType: getServiceValue("insurranceType"),
+
 
         // All service answers
 
@@ -457,16 +466,20 @@ function updateParameters() {
 // DISPLAY SUMMARY
 // --------------------------------------------------
 
+
 function displayFormData(data) {
 
-    const display = (id, value) => {
+    updateSummaryVisibility(data.financeType);
 
+    const display = (id, value) => {
         const element = document.getElementById(id);
 
         if (element) {
             element.textContent = value || "-";
         }
     };
+
+    // Personal information
 
     display(
         "displayName",
@@ -477,15 +490,67 @@ function displayFormData(data) {
     display("displayEmail", data.email);
     display("displayFinanceType", data.financeType);
 
-    display("displayObjectType", data.objectType);
-    display("displayObjectAge", data.objectAge);
-    display("displayUseCase", data.useCase);
-    display("displayPlz", data.plz);
-    display("displayProperty", data.property);
-    display("displayLivingArea", data.livingArea);
-    display("displayStatus", data.status);
-    display("displayBorrower", data.borrower);
+    // Immobilienkauf
+    display("displayKaufObjectType", data.kaufObjectType);
+    display("displayKaufObjectAge", data.kaufObjectAge);
+    display("displayKaufUseCase", data.kaufUseCase);
+    display("displayKaufPlz", data.kaufPlz);
+    display("displayKaufProperty", data.kaufProperty);
+    display("displayKaufLivingArea", data.kaufLivingArea);
+    display("displayKaufStatus", data.kaufStatus);
+    display("displayKaufBorrower", data.kaufBorrower);
+
+    // Neubau
+    display("displayNeubauAvailable", data.neubauAvailable);
+    display("displayNeubauCost", data.neubauCost);
+
+    // Immobilienverkauf
+    display("displayVerkaufObjectType", data.verkaufObjectType);
+    display("displayVerkaufPlz", data.verkaufPlz);
+    display("displayVerkaufWhen", data.verkaufWhen);
+    display("displayVerkaufEvaluation", data.verkaufEvaluation);
+
+    //Modernisierung
+    display("displayModernType", data.modernType);
+    display("displayModernCost", data.modernCost);
+
+    //Kredit
+    display("displayCreditType", data.creditType);
+    display("displayCreditCost", data.creditCost);
+
+    // Versicherungen
+    display("displayInsurranceType", data.insurranceType);
 }
+
+function updateSummaryVisibility(financeType) {
+    const serviceClasses = {
+        "Immobilienkauf": "info-kauf",
+        "Neubauvorhaben": "info-neubau",
+        "Immobilienverkauf": "info-verkauf",
+        "Modernisierung": "info-modern",
+        "Kredit zur freien Verfügung": "info-credit",
+        "Versicherungen": "info-ins"
+    };
+
+    const activeClass = serviceClasses[financeType];
+
+    // First hide all service-specific summary paragraphs.
+    form.querySelectorAll(
+        "#step-submit .info-container p[class*='info-']"
+    ).forEach(paragraph => {
+        paragraph.classList.remove("info-active");
+    });
+
+    // Then show only the paragraphs belonging to the selected service.
+    if (activeClass) {
+        form.querySelectorAll(
+            `#step-submit .info-container p.${activeClass}`
+        ).forEach(paragraph => {
+            paragraph.classList.add("info-active");
+        });
+    }
+}
+
 
 
 // --------------------------------------------------

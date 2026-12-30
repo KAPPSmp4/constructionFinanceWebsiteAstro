@@ -110,7 +110,7 @@
                                 <input
                                     type="radio"
                                     id="Eigentumswohnung"
-                                    name="objectType"
+                                    name="kaufObjectType"
                                     value="Eigentumswohnung"
                                     required
                                 />
@@ -124,7 +124,7 @@
                                 <input
                                     type="radio"
                                     id="Einfamilienhaus"
-                                    name="objectType"
+                                    name="kaufObjectType"
                                     value="Einfamilienhaus"
                                 />
                             </label>
@@ -137,7 +137,7 @@
                                 <input
                                     type="radio"
                                     id="Mehrfamilienhaus"
-                                    name="objectType"
+                                    name="kaufObjectType"
                                     value="Mehrfamilienhaus"
                                 />
                             </label>
@@ -152,7 +152,7 @@
                                 <input
                                     type="radio"
                                     id="Geschäftshaus"
-                                    name="objectType"
+                                    name="kaufObjectType"
                                     value="Wohn- und Geschäftshaus"
                                 />
                             </label>
@@ -175,7 +175,7 @@
                                     <input
                                         type="radio"
                                         id="Bestandsimmobilie"
-                                        name="objectAge"
+                                        name="kaufObjectAge"
                                         value="Bestandsimmobilie"
                                         required
                                     />
@@ -187,7 +187,7 @@
                                     <input
                                         type="radio"
                                         id="Neubau"
-                                        name="objectAge"
+                                        name="kaufObjectAge"
                                         value="Neubau / Erstbezug"
                                     />
                                 </label>
@@ -209,7 +209,7 @@
                                     <input
                                         type="radio"
                                         id="Selbstbewohnt"
-                                        name="useCase"
+                                        name="kaufUseCase"
                                         value="Selbstbewohnt"
                                         required
                                     />
@@ -222,7 +222,7 @@
                                     <input
                                         type="radio"
                                         id="Vermietet"
-                                        name="useCase"
+                                        name="kaufUseCase"
                                         value="Vermietet"
                                     />
                                 </label>
@@ -236,11 +236,11 @@
 
                         <div class="input-container">
                             <div>
-                                <label for="plz">PLZ des Objekts: </label>
+                                <label for="kaufPlz">PLZ des Objekts: </label>
                                 <input
                                     type="text"
-                                    id="plz"
-                                    name="plz"
+                                    id="kaufPlz"
+                                    name="kaufPlz"
                                     inputmode="numeric"
                                     minlength="5"
                                     maxlength="5"
@@ -257,24 +257,24 @@
                         <div class="input-container">
                             <div class="flex-container">
                                 <div>
-                                    <label for="property">
+                                    <label for="kaufProperty">
                                         Grundstück (qm)
                                     </label>
                                     <input
                                         type="number"
-                                        id="property"
-                                        name="property"
+                                        id="kaufProperty"
+                                        name="kaufProperty"
                                         required
                                     />
                                 </div>
                                 <div>
-                                    <label for="livingArea">
+                                    <label for="kaufLivingArea">
                                         Wohnfläche (qm)
                                     </label>
                                     <input
                                         type="number"
-                                        id="livingArea"
-                                        name="livingArea"
+                                        id="kaufLivingArea"
+                                        name="kaufLivingArea"
                                         required
                                     />
                                 </div>
@@ -297,7 +297,7 @@
                                 <input
                                     type="radio"
                                     id="ObjektGefunden"
-                                    name="status"
+                                    name="kaufStatus"
                                     value="Objekt gefunden"
                                     required
                                 />
@@ -313,7 +313,7 @@
                                 <input
                                     type="radio"
                                     id="EntscheidungGefallen"
-                                    name="status"
+                                    name="kaufStatus"
                                     value="Entscheidung gefallen"
                                 />
                             </label>
@@ -328,7 +328,7 @@
                                 <input
                                     type="radio"
                                     id="NotarterminGeplant"
-                                    name="status"
+                                    name="kaufStatus"
                                     value="Notartermin geplant"
                                 />
                             </label>
@@ -340,7 +340,7 @@
                                 <input
                                     type="radio"
                                     id="Objektsuche"
-                                    name="status"
+                                    name="kaufStatus"
                                     value="noch auf Objektsuche"
                                 />
                             </label>
@@ -348,7 +348,6 @@
                     </div>
 
                     <div class="form-step" id="immobilienkauf7">
-                        <!--borrower-->
                         <h4>
                             Wie viele Personen möchten die Finanzierung
                             aufnehmen?
@@ -364,7 +363,7 @@
                                     <input
                                         type="radio"
                                         id="OnePerson"
-                                        name="borrower"
+                                        name="kaufBorrower"
                                         value="1 Person"
                                         required
                                     />
@@ -377,7 +376,7 @@
                                     <input
                                         type="radio"
                                         id="TwoPerson"
-                                        name="borrower"
+                                        name="kaufBorrower"
                                         value="2 Personen"
                                     />
                                 </label>
@@ -401,7 +400,7 @@
                                     <input
                                         type="radio"
                                         id="grundstueckJa"
-                                        name="landAvailable"
+                                        name="neubauAvailable"
                                         value="Ja"
                                         required
                                     />
@@ -415,7 +414,7 @@
                                     <input
                                         type="radio"
                                         id="grundstueckNein"
-                                        name="landAvailable"
+                                        name="neubauAvailable"
                                         value="Nein"
                                     />
                                 </label>
@@ -426,13 +425,13 @@
                         <h4>Baukosten?</h4>
                         <div class="input-container">
                             <div>
-                                <label for="buildCost">
+                                <label for="neubauCost">
                                     Baukosten circa (€):
                                 </label>
                                 <input
                                     type="number"
-                                    id="buildCost"
-                                    name="buildCost"
+                                    id="neubauCost"
+                                    name="neubauCost"
                                     min="0"
                                     step="any"
                                     inputmode="decimal"
@@ -447,61 +446,60 @@
 
                 <div class="form-step" id="immobilienverkauf">
                     <div class="form-step" id="immobilienverkauf1">
-                        <!--objectType-->
                         <h4>Um welche Art von Immobilie handelt es sich?</h4>
 
                         <div class="grid-container-two">
                             <label
                                 class="grid-element card card"
-                                for="aEigentumswohnung"
+                                for="verkaufEigentumswohnung"
                             >
                                 <span class="card-text">Eigentumswohnung</span>
                                 <input
                                     type="radio"
-                                    id="aEigentumswohnung"
-                                    name="objectType"
-                                    value="aEigentumswohnung"
+                                    id="verkaufEigentumswohnung"
+                                    name="verkaufObjectType"
+                                    value="Eigentumswohnung"
                                     required
                                 />
                             </label>
 
                             <label
                                 class="grid-element card"
-                                for="Einfamilienhaus"
+                                for="verkaufEinfamilienhaus"
                             >
                                 <span class="card-text">Einfamilienhaus</span>
                                 <input
                                     type="radio"
-                                    id="Einfamilienhaus"
-                                    name="objectType"
+                                    id="verkaufEinfamilienhaus"
+                                    name="verkaufObjectType"
                                     value="Einfamilienhaus"
                                 />
                             </label>
 
                             <label
                                 class="grid-element card"
-                                for="Mehrfamilienhaus"
+                                for="verkaufMehrfamilienhaus"
                             >
                                 <span class="card-text">Mehrfamilienhaus</span>
                                 <input
                                     type="radio"
-                                    id="Mehrfamilienhaus"
-                                    name="objectType"
+                                    id="verkaufMehrfamilienhaus"
+                                    name="verkaufObjectType"
                                     value="Mehrfamilienhaus"
                                 />
                             </label>
 
                             <label
                                 class="grid-element card"
-                                for="Geschäftshaus"
+                                for="verkaufGeschäftshaus"
                             >
                                 <span class="card-text">
                                     Wohn- und Geschäftshaus
                                 </span>
                                 <input
                                     type="radio"
-                                    id="Geschäftshaus"
-                                    name="objectType"
+                                    id="verkaufGeschäftshaus"
+                                    name="verkaufObjectType"
                                     value="Wohn- und Geschäftshaus"
                                 />
                             </label>
@@ -513,11 +511,13 @@
 
                         <div class="input-container">
                             <div>
-                                <label for="plz">PLZ des Objekts: </label>
+                                <label for="verkaufPlz">
+                                    PLZ des Objekts:{" "}
+                                </label>
                                 <input
                                     type="text"
-                                    id="plz"
-                                    name="plz"
+                                    id="verkaufPlz"
+                                    name="verkaufPlz"
                                     inputmode="numeric"
                                     minlength="5"
                                     maxlength="5"
@@ -532,13 +532,13 @@
 
                         <div class="input-container">
                             <div>
-                                <label for="saleTimeline">
+                                <label for="verkaufWhen">
                                     Verkaufsspanne (in Monaten)
                                 </label>
                                 <input
                                     type="number"
-                                    id="saleTimeline"
-                                    name="saleTimeline"
+                                    id="verkaufWhen"
+                                    name="verkaufWhen"
                                     min="1"
                                     step="1"
                                     required
@@ -561,7 +561,7 @@
                                     <input
                                         type="radio"
                                         id="valuationYes"
-                                        name="valuation"
+                                        name="verkaufEvaluation"
                                         value="Ja"
                                         required
                                     />
@@ -575,7 +575,7 @@
                                     <input
                                         type="radio"
                                         id="valuationNo"
-                                        name="valuation"
+                                        name="verkaufEvaluation"
                                         value="Nein"
                                     />
                                 </label>
@@ -595,7 +595,7 @@
                                 <input
                                     type="radio"
                                     id="Heizung"
-                                    name="objectType"
+                                    name="modernType"
                                     value="Heizung"
                                     required
                                 />
@@ -605,7 +605,7 @@
                                 <input
                                     type="radio"
                                     id="Dach"
-                                    name="objectType"
+                                    name="modernType"
                                     value="Dach"
                                 />
                             </label>
@@ -614,7 +614,7 @@
                                 <input
                                     type="radio"
                                     id="Keller"
-                                    name="objectType"
+                                    name="modernType"
                                     value="Keller"
                                 />
                             </label>
@@ -623,7 +623,7 @@
                                 <input
                                     type="radio"
                                     id="Sonstiges"
-                                    name="objectType"
+                                    name="modernType"
                                     value="Sonstiges"
                                 />
                             </label>
@@ -633,13 +633,13 @@
                         <h4>Wie viel Kapital wird benötigt?</h4>
                         <div class="input-container">
                             <div>
-                                <label for="modernizationAmount">
+                                <label for="modernCost">
                                     Benötigter Betrag (€):
                                 </label>
                                 <input
                                     type="number"
-                                    id="modernizationAmount"
-                                    name="modernizationAmount"
+                                    id="modernCost"
+                                    name="modernCost"
                                     min="0"
                                     step="any"
                                     required
@@ -664,7 +664,7 @@
                                     <input
                                         type="radio"
                                         id="Autokredit"
-                                        name="objectAge"
+                                        name="creditType"
                                         value="Autokredit"
                                         required
                                     />
@@ -679,7 +679,7 @@
                                     <input
                                         type="radio"
                                         id="Schuldablösung"
-                                        name="objectAge"
+                                        name="creditType"
                                         value="Schuldablösung"
                                     />
                                 </label>
@@ -693,7 +693,7 @@
                                     <input
                                         type="radio"
                                         id="FreiverfügbaresKapital"
-                                        name="objectAge"
+                                        name="creditType"
                                         value="Freiverfügbares Kapital"
                                     />
                                 </label>
@@ -704,14 +704,15 @@
                         <h4>Benötigtes Kapital?</h4>
                         <div class="input-container">
                             <div>
-                                <label for="plz">Benötigter Betrag?: </label>
+                                <label for="creditCost">
+                                    Benötigter Betrag (€):
+                                </label>
                                 <input
-                                    type="text"
-                                    id="plz"
-                                    name="plz"
-                                    inputmode="numeric"
-                                    minlength="5"
-                                    maxlength="5"
+                                    type="number"
+                                    id="creditCost"
+                                    name="creditCost"
+                                    min="0"
+                                    step="any"
                                     required
                                 />
                             </div>
@@ -726,41 +727,36 @@
 
                     <div class="flex-container">
                         <div class="grid-container-two">
-                            <label class="grid-element card" for="OnePerson">
+                            <label
+                                class="grid-element card"
+                                for="kostenloserVersicherungsTÜV"
+                            >
                                 <span class="card-text">
                                     kostenloser VersicherungsTÜV
                                 </span>
                                 <input
                                     type="radio"
-                                    id="OnePerson"
-                                    name="borrower"
-                                    value="1 Person"
+                                    id="kostenloserVersicherungsTÜV"
+                                    name="insurranceType"
+                                    value="kostenloser VersicherungsTÜV"
                                     required
                                 />
                             </label>
-                            <label class="grid-element card" for="TwoPerson">
+                            <label
+                                class="grid-element card"
+                                for="Altersvorsorge"
+                            >
                                 <span class="card-text">Altersvorsorge</span>
                                 <input
                                     type="radio"
-                                    id="TwoPerson"
-                                    name="borrower"
-                                    value="2 Personen"
+                                    id="Altersvorsorge"
+                                    name="insurranceType"
+                                    value="Altersvorsorge"
                                 />
                             </label>
                         </div>
                     </div>
                 </div>
-
-                <!-- SONSTIGES -->
-
-                <div class="form-step" id="sonstiges">
-                    <h4>Was ist ihr sonstiges Vorhaben?</h4>
-
-                    <label for="other"></label>
-                    <textarea name="other" id="other" required></textarea>
-                </div>
-
-                <!-- step 9 into step submit -->
             </div>
 
             <!-- END -->
@@ -834,6 +830,94 @@
                             Art der Finanzierung:
                             <span id="displayFinanceType"></span>
                         </p>
+
+                        <!-- immobilienkauf -->
+                        <p class="hidden info-kauf">
+                            Art des Objekts:
+                            <span id="displayKaufObjectType"></span>
+                        </p>
+                        <p class="hidden info-kauf">
+                            Bestand oder Neubau:
+                            <span id="displayKaufObjectAge"></span>
+                        </p>
+                        <p class="hidden info-kauf">
+                            Nutzung der Immobilie:
+                            <span id="displayKaufUseCase"></span>
+                        </p>
+                        <p class="hidden info-kauf">
+                            Wo:
+                            <span id="displayKaufPlz"></span>
+                        </p>
+                        <p class="hidden info-kauf">
+                            Grundstück:
+                            <span id="displayKaufProperty"></span>
+                        </p>
+                        <p class="hidden info-kauf">
+                            Wohnfläche:
+                            <span id="displayKaufLivingArea"></span>
+                        </p>
+                        <p class="hidden info-kauf">
+                            Status der Immobilie:
+                            <span id="displayKaufStatus"></span>
+                        </p>
+                        <p class="hidden info-kauf">
+                            Anzahl Darlehensnehmer:
+                            <span id="displayKaufBorrower"></span>
+                        </p>
+
+                        <!-- neubau -->
+                        <p class="hidden info-neubau">
+                            Grundstück vorhanden:
+                            <span id="displayNeubauAvailable"></span>
+                        </p>
+                        <p class="hidden info-neubau">
+                            Baukosten circa:
+                            <span id="displayNeubauCost"></span>
+                        </p>
+
+                        <!-- immobilienverkauf -->
+                        <p class="hidden info-verkauf">
+                            Art des Objekts:
+                            <span id="displayVerkaufObjectType"></span>
+                        </p>
+                        <p class="hidden info-verkauf">
+                            Wo:
+                            <span id="displayVerkaufPlz"></span>
+                        </p>
+                        <p class="hidden info-verkauf">
+                            Wann:
+                            <span id="displayVerkaufWhen"></span>
+                        </p>
+                        <p class="hidden info-verkauf">
+                            Immobilienbewertung:
+                            <span id="displayVerkaufEvaluation"></span>
+                        </p>
+
+                        <!-- modernisierung -->
+                        <p class="hidden info-modern">
+                            Was wird Modernisiert:
+                            <span id="displayModernType"></span>
+                        </p>
+                        <p class="hidden info-modern">
+                            Benötigtes Kapital:
+                            <span id="displayModernCost"></span>
+                        </p>
+
+                        <!-- Kredit -->
+                        <p class="hidden info-credit">
+                            Was für ein Kredit:
+                            <span id="displayCreditType"></span>
+                        </p>
+                        <p class="hidden info-credit">
+                            Benötigtes Kapital:
+                            <span id="displayCreditCost"></span>
+                        </p>
+
+                        <!-- Versicherungen -->
+                        <p class="hidden info-ins">
+                            Was für eine Versicherung:
+                            <span id="displayInsurranceType"></span>
+                        </p>
                     </div>
 
                     <div class="btn-row">
@@ -880,8 +964,8 @@
 
 <style>
     /* =========================================
-                       MAIN LEAD SECTION
-                    ========================================= */
+                           MAIN LEAD SECTION
+                        ========================================= */
 
     #lead-section {
         min-height: 80vh;
@@ -934,8 +1018,8 @@
     }
 
     /* =========================================
-                       FORM
-                    ========================================= */
+                           FORM
+                        ========================================= */
 
     form {
         display: flex;
@@ -965,9 +1049,17 @@
         min-width: 0;
     }
 
+    #lead-section .info-container p.hidden {
+        display: none;
+    }
+
+    #lead-section .info-container p.info-active {
+        display: flex;
+    }
+
     /* =========================================
-                       GRID OPTIONS
-                    ========================================= */
+                           GRID OPTIONS
+                        ========================================= */
 
     .grid-container {
         padding: 0 30px;
@@ -998,8 +1090,8 @@
     }
 
     /* =========================================
-                       CARDS
-                    ========================================= */
+                           CARDS
+                        ========================================= */
 
     .card {
         display: flex;
@@ -1049,8 +1141,8 @@
     }
 
     /* =========================================
-                       INPUTS
-                    ========================================= */
+                           INPUTS
+                        ========================================= */
 
     input[type="text"],
     input[type="number"] {
@@ -1111,8 +1203,8 @@
     }
 
     /* =========================================
-                       INPUT CONTAINERS
-                    ========================================= */
+                           INPUT CONTAINERS
+                        ========================================= */
 
     .input-container {
         flex: 1;
@@ -1148,8 +1240,8 @@
     }
 
     /* =========================================
-                       PROGRESS BAR
-                    ========================================= */
+                           PROGRESS BAR
+                        ========================================= */
 
     .progress {
         display: flex;
@@ -1176,8 +1268,8 @@
     }
 
     /* =========================================
-                       BUTTONS
-                    ========================================= */
+                           BUTTONS
+                        ========================================= */
 
     .btn-row {
         display: flex;
@@ -1190,8 +1282,8 @@
     }
 
     /* =========================================
-                       SUBMIT SUMMARY
-                    ========================================= */
+                           SUBMIT SUMMARY
+                        ========================================= */
 
     #step-submit .info-container {
         display: grid;
@@ -1241,8 +1333,8 @@
     }
 
     /* =========================================
-                       FINISH SCREEN
-                    ========================================= */
+                           FINISH SCREEN
+                        ========================================= */
 
     .finish-container {
         padding: 20px 0;
@@ -1262,8 +1354,8 @@
     }
 
     /* =========================================
-                       LAPTOP
-                    ========================================= */
+                           LAPTOP
+                        ========================================= */
 
     @media (max-width: 1200px) {
         .main {
@@ -1281,8 +1373,8 @@
     }
 
     /* =========================================
-                       TABLET
-                    ========================================= */
+                           TABLET
+                        ========================================= */
 
     @media (max-width: 900px) {
         #lead-section {
@@ -1316,8 +1408,8 @@
     }
 
     /* =========================================
-                       MOBILE
-                    ========================================= */
+                           MOBILE
+                        ========================================= */
 
     @media (max-width: 600px) {
         #lead-section {
@@ -1465,8 +1557,8 @@
     }
 
     /* =========================================
-                       SMALL MOBILE
-                    ========================================= */
+                           SMALL MOBILE
+                        ========================================= */
 
     @media (max-width: 380px) {
         #lead-section {
